@@ -15,13 +15,13 @@ repos:
           - "max_line_length=80,retain_line_breaks=true,retain_line_breaks_single=true"
 
   - repo: https://github.com/tox-dev/pyproject-fmt
-    rev: 02ef6d1c28994054a843e58604e1a343faa42987 # frozen: v2.31.2
+    rev: 57a6a0179af6096bc1f791cf92d4b0c3aaa84c41  # frozen: v2.31.3
     hooks:
       - id: pyproject-fmt
         args: [--keep-full-version]
 
   - repo: https://github.com/adamchainz/blacken-docs
-    rev: dda8db18cfc68df532abf33b185ecd12d5b7b326 # frozen: 1.20.0
+    rev: 747ea8f09d32450954f378aa0ab083216822c379  # frozen: 1.21.0
     hooks:
       - id: blacken-docs
         additional_dependencies: [black==26.10.1]
@@ -41,7 +41,7 @@ repos:
       - id: trailing-whitespace
 
   - repo: https://github.com/ansys/pre-commit-hooks
-    rev: e55c4e315cb8ce98e3b81c63b5e869cfc3114039 # frozen: v0.8.2
+    rev: 5040e1fffc2867225e12b55a15e11d207663f1a6  # frozen: v0.8.4
     hooks:
       - id: add-license-headers
         files: (src|examples|tests|docker)/.*\.(py)|\.(proto)
@@ -49,7 +49,7 @@ repos:
           - --start_year=2024
 
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 39478bf2c099a58683d3f1aedf675105318b078d # frozen: 0.39.0
+    rev: d1da4c0f8c655437c971dd11256394e34b4dbedd  # frozen: 0.40.0
     hooks:
       - id: check-github-workflows
 
