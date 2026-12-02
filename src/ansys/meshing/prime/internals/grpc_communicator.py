@@ -368,6 +368,10 @@ class GRPCCommunicator(Communicator):
         -------
         Callable[[dict], None] or None
             The current progress callback function, or None if no callback is set.
+
+        Notes
+        -----
+        **This is a beta API**. **The behavior and implementation may change in future**.
         """
         return self._progress_callback
 

@@ -63,6 +63,8 @@ class VolumeSweeper(CoreObject):
         ----------
         part_id :  int
             Id of the part.
+
+            **This is a beta parameter**. **The behavior and name may change in the future**.
         topo_volume_ids : Iterable[int]
             Ids of volumes that need to be meshed.
         params : MeshStackerParams
@@ -102,6 +104,8 @@ class VolumeSweeper(CoreObject):
         ----------
         part_id :  int
             Id of the part.
+
+            **This is a beta parameter**. **The behavior and name may change in the future**.
         base_face_ids : Iterable[int]
             Ids of base faces to be stacked
         topo_volume_ids : Iterable[int]

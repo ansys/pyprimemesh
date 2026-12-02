@@ -39,6 +39,8 @@ class FeatureRecoveryControlSummaryResult(CoreObject):
         Model to create a ``FeatureRecoveryControlSummaryResult`` object with default parameters.
     message : str, optional
         Feature Recovery control summary text.
+
+        **This is a beta parameter**. **The behavior and name may change in the future**.
     json_data : dict, optional
         JSON dictionary to create a ``FeatureRecoveryControlSummaryResult`` object with provided parameters.
 
@@ -67,6 +69,8 @@ class FeatureRecoveryControlSummaryResult(CoreObject):
             Model to create a ``FeatureRecoveryControlSummaryResult`` object with default parameters.
         message : str, optional
             Feature Recovery control summary text.
+
+            **This is a beta parameter**. **The behavior and name may change in the future**.
         json_data : dict, optional
             JSON dictionary to create a ``FeatureRecoveryControlSummaryResult`` object with provided parameters.
 
@@ -137,6 +141,8 @@ class FeatureRecoveryControlSummaryResult(CoreObject):
     @property
     def message(self) -> str:
         """Feature Recovery control summary text.
+
+        **This is a beta parameter**. **The behavior and name may change in the future**.
         """
         return self._message
 
@@ -153,6 +159,10 @@ class FeatureRecoveryControlSummaryParams(CoreObject):
         Model to create a ``FeatureRecoveryControlSummaryParams`` object with default parameters.
     json_data : dict, optional
         JSON dictionary to create a ``FeatureRecoveryControlSummaryParams`` object with provided parameters.
+
+    Notes
+    -----
+    **This is a beta class**. **The behavior and implementation may change in future**.
 
     Examples
     --------

@@ -410,6 +410,10 @@ class SetGapSealsResults(CoreObject):
     json_data : dict, optional
         JSON dictionary to create a ``SetGapSealsResults`` object with provided parameters.
 
+    Notes
+    -----
+    **This is a beta class**. **The behavior and implementation may change in future**.
+
     Examples
     --------
     >>> set_gap_seals_results = prime.SetGapSealsResults(model = model)

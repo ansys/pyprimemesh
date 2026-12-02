@@ -291,6 +291,13 @@ def _inject_custom_content(file_path: str, sections: dict):
 
 
 class MAPDLETBlock:
+    """Element type (``ET``) block of a MAPDL CDB file.
+
+    Notes
+    -----
+    **This is a beta class**. **The behavior and implementation may change in future**.
+    """
+
     def __init__(self, counters_or_id, et_type):
         if isinstance(counters_or_id, dict):
             # auto-claim from counters (used by Python helper functions)
@@ -330,6 +337,10 @@ class MAPDLEBlock:
         Real constant set ID (EBLOCK field 3). Default ``0``.
     section_id : int, optional
         Section ID (EBLOCK field 4). Default ``0``.
+
+    Notes
+    -----
+    **This is a beta class**. **The behavior and implementation may change in future**.
 
     Examples
     --------
@@ -544,6 +555,10 @@ class MAPDLCMBlock:
     comp_type : str
         ``'ELEM'`` for element component, ``'NODE'`` for node component.
 
+    Notes
+    -----
+    **This is a beta class**. **The behavior and implementation may change in future**.
+
     Examples
     --------
     >>> cm = MAPDLCMBlock('MPC_TIE', 'ELEM')
@@ -591,6 +606,13 @@ class MAPDLCMBlock:
 
 
 class RLBlock:
+    """Real constant (``RLBLOCK``) block of a MAPDL CDB file.
+
+    Notes
+    -----
+    **This is a beta class**. **The behavior and implementation may change in future**.
+    """
+
     def __init__(self, counters: dict):
         self._counters = counters
         self._lines = []  # list of formatted line strings

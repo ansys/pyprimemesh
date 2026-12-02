@@ -121,6 +121,10 @@ def to_path_str(file_name: FileName) -> str:
     -------
     str
         Filesystem path as a string, suitable for JSON/gRPC and ``os.path``.
+
+    Notes
+    -----
+    **This is a beta API**. **The behavior and implementation may change in future**.
     """
     return os.fspath(file_name)
 

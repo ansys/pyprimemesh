@@ -6117,6 +6117,10 @@ class ProjectWriteParams(CoreObject):
     json_data : dict, optional
         JSON dictionary to create a ``ProjectWriteParams`` object with provided parameters.
 
+    Notes
+    -----
+    **This is a beta class**. **The behavior and implementation may change in future**.
+
     Examples
     --------
     >>> project_write_params = prime.ProjectWriteParams(model = model)
@@ -6206,6 +6210,10 @@ class ProjectReadParams(CoreObject):
         Model to create a ``ProjectReadParams`` object with default parameters.
     json_data : dict, optional
         JSON dictionary to create a ``ProjectReadParams`` object with provided parameters.
+
+    Notes
+    -----
+    **This is a beta class**. **The behavior and implementation may change in future**.
 
     Examples
     --------

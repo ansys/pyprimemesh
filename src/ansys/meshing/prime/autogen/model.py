@@ -143,6 +143,9 @@ class Model(CoreObject, CommunicationManager):
         Part
             Returns the part with the given id.
 
+        Notes
+        -----
+        **This is a beta API**. **The behavior and implementation may change in future**.
 
         Examples
         --------
@@ -153,6 +156,7 @@ class Model(CoreObject, CommunicationManager):
             raise TypeError("Invalid argument type passed for 'id'. Valid argument type is int.")
         args = {"id" : id}
         command_name = "PrimeMesh::Model/GetPart"
+        self._print_beta_api_warning("get_part")
         self._print_logs_before_command("get_part", args)
         result = self._comm.serve(self, command_name, self._object_id, args=args)
         self._print_logs_after_command("get_part")
@@ -172,6 +176,9 @@ class Model(CoreObject, CommunicationManager):
         Part
             Returns the part with the given name.
 
+        Notes
+        -----
+        **This is a beta API**. **The behavior and implementation may change in future**.
 
         Examples
         --------
@@ -182,6 +189,7 @@ class Model(CoreObject, CommunicationManager):
             raise TypeError("Invalid argument type passed for 'name'. Valid argument type is str.")
         args = {"name" : name}
         command_name = "PrimeMesh::Model/GetPartByName"
+        self._print_beta_api_warning("get_part_by_name")
         self._print_logs_before_command("get_part_by_name", args)
         result = self._comm.serve(self, command_name, self._object_id, args=args)
         self._print_logs_after_command("get_part_by_name")
@@ -231,6 +239,9 @@ class Model(CoreObject, CommunicationManager):
         GlobalSizingParams
             Returns the global size field parameters.
 
+        Notes
+        -----
+        **This is a beta API**. **The behavior and implementation may change in future**.
 
         Examples
         --------
@@ -239,6 +250,7 @@ class Model(CoreObject, CommunicationManager):
         """
         args = {}
         command_name = "PrimeMesh::Model/GetGlobalSizingParams"
+        self._print_beta_api_warning("get_global_sizing_params")
         self._print_logs_before_command("get_global_sizing_params", args)
         result = self._comm.serve(self, command_name, self._object_id, args=args)
         self._print_logs_after_command("get_global_sizing_params", prime.GlobalSizingParams(model = self, json_data = result))
@@ -617,6 +629,8 @@ class Model(CoreObject, CommunicationManager):
             Suggested name for the zone to be created.
         zone_type : ZoneType
             Type of the zone to be created.
+
+            **This is a beta parameter**. **The behavior and name may change in the future**.
 
         Returns
         -------

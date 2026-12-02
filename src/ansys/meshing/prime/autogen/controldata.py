@@ -116,6 +116,9 @@ class ControlData(CoreObject):
         WrapperControl
             Returns the wrapper control object based on the name.
 
+        Notes
+        -----
+        **This is a beta API**. **The behavior and implementation may change in future**.
 
         Examples
         --------
@@ -126,6 +129,7 @@ class ControlData(CoreObject):
             raise TypeError("Invalid argument type passed for 'name'. Valid argument type is str.")
         args = {"name" : name}
         command_name = "PrimeMesh::ControlData/GetWrapperControlByName"
+        self._model._print_beta_api_warning("get_wrapper_control_by_name")
         self._model._print_logs_before_command("get_wrapper_control_by_name", args)
         result = self._comm.serve(self._model, command_name, self._object_id, args=args)
         self._model._print_logs_after_command("get_wrapper_control_by_name")
@@ -166,6 +170,8 @@ class ControlData(CoreObject):
         sizing_type : SizingType
             Sizing type used to create a size control.
 
+            **This is a beta parameter**. **The behavior and name may change in the future**.
+
         Returns
         -------
         SizeControl
@@ -204,6 +210,9 @@ class ControlData(CoreObject):
         SizeControl
             Returns a pointer to the given SizeControl name.
 
+        Notes
+        -----
+        **This is a beta API**. **The behavior and implementation may change in future**.
 
         Examples
         --------
@@ -214,6 +223,7 @@ class ControlData(CoreObject):
             raise TypeError("Invalid argument type passed for 'name'. Valid argument type is str.")
         args = {"name" : name}
         command_name = "PrimeMesh::ControlData/GetSizeControlByName"
+        self._model._print_beta_api_warning("get_size_control_by_name")
         self._model._print_logs_before_command("get_size_control_by_name", args)
         result = self._comm.serve(self._model, command_name, self._object_id, args=args)
         self._model._print_logs_after_command("get_size_control_by_name")
@@ -304,6 +314,9 @@ class ControlData(CoreObject):
         PrismControl
             Returns a pointer to the PrismControl with the given name.
 
+        Notes
+        -----
+        **This is a beta API**. **The behavior and implementation may change in future**.
 
         Examples
         --------
@@ -314,6 +327,7 @@ class ControlData(CoreObject):
             raise TypeError("Invalid argument type passed for 'name'. Valid argument type is str.")
         args = {"name" : name}
         command_name = "PrimeMesh::ControlData/GetPrismControlByName"
+        self._model._print_beta_api_warning("get_prism_control_by_name")
         self._model._print_logs_before_command("get_prism_control_by_name", args)
         result = self._comm.serve(self._model, command_name, self._object_id, args=args)
         self._model._print_logs_after_command("get_prism_control_by_name")
@@ -354,6 +368,9 @@ class ControlData(CoreObject):
         VolumeControl
             Returns a pointer to the VolumeControl with the given name.
 
+        Notes
+        -----
+        **This is a beta API**. **The behavior and implementation may change in future**.
 
         Examples
         --------
@@ -364,6 +381,7 @@ class ControlData(CoreObject):
             raise TypeError("Invalid argument type passed for 'name'. Valid argument type is str.")
         args = {"name" : name}
         command_name = "PrimeMesh::ControlData/GetVolumeControlByName"
+        self._model._print_beta_api_warning("get_volume_control_by_name")
         self._model._print_logs_before_command("get_volume_control_by_name", args)
         result = self._comm.serve(self._model, command_name, self._object_id, args=args)
         self._model._print_logs_after_command("get_volume_control_by_name")

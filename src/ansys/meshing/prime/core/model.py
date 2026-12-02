@@ -90,6 +90,10 @@ class Model(_Model):
         -------
         function or None
             The current progress callback function, or None if no callback is set.
+
+        Notes
+        -----
+        **This is a beta API**. **The behavior and implementation may change in future**.
         """
         return self._comm._progress_callback
 
@@ -584,6 +588,10 @@ class Model(_Model):
         bool
             True if standby APIs are being used, False otherwise.
 
+        Notes
+        -----
+        **This is a beta API**. **The behavior and implementation may change in future**.
+
         Examples
         --------
             >>> model.use_standby_apis
@@ -645,6 +653,10 @@ class Model(_Model):
         -------
         ModelRenderData
             Model-wide render geometry grouped by entity type.
+
+        Notes
+        -----
+        **This is a beta API**. **The behavior and implementation may change in future**.
         """
         try:
             from ansys.meshing.prime.core.mesh import Mesh
@@ -671,6 +683,10 @@ class Model(_Model):
         -------
         ModelRenderData
             Scoped model-wide render geometry.
+
+        Notes
+        -----
+        **This is a beta API**. **The behavior and implementation may change in future**.
         """
         try:
             from ansys.meshing.prime.core.mesh import Mesh
@@ -727,6 +743,9 @@ class Model(_Model):
         Part
             Returns a part with the given name.
 
+        Notes
+        -----
+        **This is a beta API**. **The behavior and implementation may change in future**.
 
         Examples
         --------
@@ -751,6 +770,10 @@ class Model(_Model):
             Dictionary mapping part_id -> {"faces": [...], "edges": [...],
             "ctrlpts": [...], "splinesurf": [...]} where each list contains
             FaceGeometry, EdgeGeometry, or SplineGeometry DTOs.
+
+        Notes
+        -----
+        **This is a beta API**. **The behavior and implementation may change in future**.
 
         Examples
         --------
@@ -785,6 +808,10 @@ class Model(_Model):
         dict
             Dictionary mapping part_id -> {"faces": [...], "edges": [...], ...}
             containing only geometry within the specified scope.
+
+        Notes
+        -----
+        **This is a beta API**. **The behavior and implementation may change in future**.
 
         Examples
         --------

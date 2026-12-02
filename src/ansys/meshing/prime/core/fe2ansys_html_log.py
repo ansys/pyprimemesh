@@ -71,6 +71,8 @@ def write_abaqus_import_html_log(
     **Internal API**. Best-effort and never raises; failures are logged through
     ``fileio._model.python_logger`` so the import result is unaffected. Called
     by :mod:`fileio` when ``ImportAbaqusParams.write_html_log`` is set.
+
+    **This is a beta API**. **The behavior and implementation may change in future**.
     """
     logger = getattr(getattr(fileio, "_model", None), "python_logger", None)
     try:
@@ -119,6 +121,8 @@ def write_cdb_export_html_log(
     model originated from an Abaqus INP, import-time warnings/errors and the
     import summary are surfaced alongside the export ones. Called by
     :mod:`fileio` when ``ExportMapdlCdbParams.write_html_log`` is not False.
+
+    **This is a beta API**. **The behavior and implementation may change in future**.
     """
     logger = getattr(getattr(fileio, "_model", None), "python_logger", None)
     try:
@@ -170,6 +174,8 @@ def write_dyna_export_html_log(
     a placeholder that raises ``NotImplementedError``; the warnings/errors path
     is already format-agnostic and will work once the render body is filled in.
     Best-effort and never raises.
+
+    **This is a beta API**. **The behavior and implementation may change in future**.
     """
     logger = getattr(getattr(fileio, "_model", None), "python_logger", None)
     try:

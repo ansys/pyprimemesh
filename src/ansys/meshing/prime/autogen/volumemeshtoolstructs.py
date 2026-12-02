@@ -722,6 +722,10 @@ class PartsForPointsParams(CoreObject):
     json_data : dict, optional
         JSON dictionary to create a ``PartsForPointsParams`` object with provided parameters.
 
+    Notes
+    -----
+    **This is a beta class**. **The behavior and implementation may change in future**.
+
     Examples
     --------
     >>> parts_for_points_params = prime.PartsForPointsParams(model = model)

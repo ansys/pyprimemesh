@@ -181,7 +181,10 @@ class Part(_Part):
 
     @property
     def name(self) -> str:
-        """Name of the part."""
+        """Name of the part.
+
+        **This is a beta API**. **The behavior and implementation may change in future**.
+        """
         if self._name is None:
             self._name = _Part.get_name(self)
         return self._name

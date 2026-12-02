@@ -66,6 +66,8 @@ class Surfer(CoreObject):
         ----------
         part_id :  int
             Id of the part.
+
+            **This is a beta parameter**. **The behavior and name may change in the future**.
         face_zonelets : Iterable[int]
             Ids of face zonelets.
         edge_zonelets : Iterable[int]
@@ -154,6 +156,8 @@ class Surfer(CoreObject):
         ----------
         part_id :  int
             Id of the part.
+
+            **This is a beta parameter**. **The behavior and name may change in the future**.
         topo_faces : Iterable[int]
             Ids of topofaces.
         params : SurferParams
@@ -215,6 +219,8 @@ class Surfer(CoreObject):
         ----------
         part_id :  int
             Id of the part.
+
+            **This is a beta parameter**. **The behavior and name may change in the future**.
         face_zonelets : Iterable[int]
             Ids of face zonelets.
         register_id : int

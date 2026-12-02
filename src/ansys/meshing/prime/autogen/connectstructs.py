@@ -2509,6 +2509,10 @@ class ConnectCapsParams(CoreObject):
     json_data : dict, optional
         JSON dictionary to create a ``ConnectCapsParams`` object with provided parameters.
 
+    Notes
+    -----
+    **This is a beta class**. **The behavior and implementation may change in future**.
+
     Examples
     --------
     >>> connect_caps_params = prime.ConnectCapsParams(model = model)

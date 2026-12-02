@@ -36,6 +36,10 @@ class ModelQuery(CoreObject):
     ----------
     model : Model
         Server model to create ModelQuery object.
+
+    Notes
+    -----
+    **This is a beta class**. **The behavior and implementation may change in future**.
     """
 
     def __init__(self, model: CommunicationManager):
