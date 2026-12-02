@@ -1,6 +1,5 @@
-# Copyright (C) 2024 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
+# Copyright (C) 2024 - 2026 ANSYS, Inc. and/or its affiliates.
 # SPDX-License-Identifier: MIT
-#
 #
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -32,7 +31,7 @@ from ansys.meshing.prime.graphics import PrimePlotter
 
 
 @pytest.mark.skipif(
-    platform.system() != "Windows" or os.environ.get("PYPRIMEMESH_LAUNCH_CONTAINER", "0") == "1",
+    platform.system() != 'Windows' or os.environ.get("PYPRIMEMESH_LAUNCH_CONTAINER", "0") == "1",
     reason="Windows specific test.",
 )
 def test_elbow_lucid(get_remote_client, get_examples):

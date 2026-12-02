@@ -1,6 +1,5 @@
-# Copyright (C) 2024 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
+# Copyright (C) 2024 - 2026 ANSYS, Inc. and/or its affiliates.
 # SPDX-License-Identifier: MIT
-#
 #
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -168,9 +167,7 @@ mesh_util.volume_mesh(
 # Display mesh without unwanted edge zonelets. You can clearly see the
 # prism layers that were specified by the ``Prism`` control.
 display = PrimePlotter()
-display.plot(
-    model, scope=prime.ScopeDefinition(model=model, label_expression="* !*__*")
-)
+display.plot(model, scope=prime.ScopeDefinition(model=model, label_expression="* !*__*"))
 display.show()
 
 ###############################################################################

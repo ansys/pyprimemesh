@@ -1,6 +1,5 @@
-# Copyright (C) 2024 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
+# Copyright (C) 2024 - 2026 ANSYS, Inc. and/or its affiliates.
 # SPDX-License-Identifier: MIT
-#
 #
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -22,7 +21,6 @@
 # SOFTWARE.
 
 """Integration test for the toy car example."""
-
 import math
 
 import ansys.meshing.prime as prime
