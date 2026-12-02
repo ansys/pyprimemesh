@@ -1,7 +1,5 @@
-# Copyright (C) 2024 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
+# Copyright (C) 2024 - 2026 ANSYS, Inc. and/or its affiliates.
 # SPDX-License-Identifier: MIT
-#
-#
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -22,7 +20,6 @@
 # SOFTWARE.
 
 """Module containing PrismControl related classes and methods."""
-
 from ansys.meshing.prime.autogen.prismcontrol import PrismControl as _PrismControl
 
 # isort: split
