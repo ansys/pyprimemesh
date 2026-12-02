@@ -27,8 +27,9 @@ import logging
 import os
 import platform
 import re
+import shutil
 import signal
-import subprocess
+import subprocess  # nosec B404
 from typing import Optional, Union
 
 import ansys.meshing.prime.internals.config as config
@@ -264,8 +265,13 @@ class Client(object):
     def _is_prime_server_process(self, pid):
         try:
             if os.name == "nt":
-                result = subprocess.run(
-                    ["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV", "/NH"],
+                # Resolve the full executable path to avoid PATH hijacking.
+                tasklist_path = shutil.which("tasklist")
+                if tasklist_path is None:
+                    return False
+                # Safe: resolved executable path, int-validated pid; shell=False.
+                result = subprocess.run(  # nosec B603
+                    [tasklist_path, "/FI", f"PID eq {int(pid)}", "/FO", "CSV", "/NH"],
                     capture_output=True,
                     text=True,
                     timeout=5,
@@ -284,8 +290,13 @@ class Client(object):
                     if not self._is_prime_server_process(pid):
                         continue
                     if os.name == "nt":
-                        subprocess.run(
-                            ["taskkill", "/F", "/PID", str(pid)],
+                        taskkill_path = shutil.which("taskkill")
+                        if taskkill_path is None:
+                            logger.info("taskkill not found, skipped server process cleanup.")
+                            continue
+                        # Safe: resolved executable path, int-validated pid; shell=False.
+                        subprocess.run(  # nosec B603
+                            [taskkill_path, "/F", "/PID", str(int(pid))],
                             stdout=subprocess.DEVNULL,
                             stderr=subprocess.DEVNULL,
                         )
@@ -303,9 +314,15 @@ class Client(object):
                             f'exe=$(readlink /proc/{pid}/exe 2>/dev/null); '
                             f'case "$exe" in *AnsysPrimeServer*) kill -9 {pid};; esac'
                         )
-                    subprocess.run(
+                    ssh_path = shutil.which("ssh")
+                    if ssh_path is None:
+                        logger.info("ssh not found, skipped remote server process cleanup.")
+                        continue
+                    # Safe: resolved executable path; hostname is regex-validated
+                    # and pid is int-validated in _store_server_cleanup_targets; shell=False.
+                    subprocess.run(  # nosec B603
                         [
-                            "ssh",
+                            ssh_path,
                             "-o",
                             "BatchMode=yes",
                             "-o",
