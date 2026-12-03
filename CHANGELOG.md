@@ -2,6 +2,150 @@ This project uses [towncrier](https://towncrier.readthedocs.io/) and the changes
 
 <!-- towncrier release notes start -->
 
+## [0.11.1](https://github.com/ansys/pyprimemesh/releases/tag/v0.11.1) - December 03, 2026
+
+
+### Added
+
+- Feat: graphics example [#1272](https://github.com/ansys/pyprimemesh/pull/1272)
+- Feat: Add USD support [#1303](https://github.com/ansys/pyprimemesh/pull/1303)
+- Feat: add Path support [#1332](https://github.com/ansys/pyprimemesh/pull/1332)
+- Feat: improve PrimeRuntimeError.__repr__ [#1353](https://github.com/ansys/pyprimemesh/pull/1353)
+
+
+### Fixed
+
+- Fix: Improve code quality [#1162](https://github.com/ansys/pyprimemesh/pull/1162)
+- Fix: Early docker check causes crash in non docker environments [#1253](https://github.com/ansys/pyprimemesh/pull/1253)
+- Fix: Add missing dependency to fix interactive examples [#1260](https://github.com/ansys/pyprimemesh/pull/1260)
+- Fix: Avoid error if file does not exist in cache [#1273](https://github.com/ansys/pyprimemesh/pull/1273)
+- Fix: Docs not being deployed to gh-pages [#1281](https://github.com/ansys/pyprimemesh/pull/1281)
+- Fix/quadratic display [#1327](https://github.com/ansys/pyprimemesh/pull/1327)
+- Fix: refactor plotter for model [#1338](https://github.com/ansys/pyprimemesh/pull/1338)
+- Fix: changes from ansys-tools-common [#1352](https://github.com/ansys/pyprimemesh/pull/1352)
+- Fix: Remove duplicated \`from_geometry\` method [#1354](https://github.com/ansys/pyprimemesh/pull/1354)
+- Fix: graphics support for large meshes [#1357](https://github.com/ansys/pyprimemesh/pull/1357)
+- Fix: Update actions [#1365](https://github.com/ansys/pyprimemesh/pull/1365)
+- Fix: Group actions in dependabot updates [#1390](https://github.com/ansys/pyprimemesh/pull/1390)
+- Fix: Update test to adapt to vtk changes [#1395](https://github.com/ansys/pyprimemesh/pull/1395)
+- Fix: revert pre commit for ADO sync [#1400](https://github.com/ansys/pyprimemesh/pull/1400)
+
+
+### Documentation
+
+- Chore: update CHANGELOG for v0.10.0.dev30 [#1242](https://github.com/ansys/pyprimemesh/pull/1242)
+- Chore: update CHANGELOG for v0.10.0 [#1243](https://github.com/ansys/pyprimemesh/pull/1243)
+- Chore: update CHANGELOG for v0.10.2 [#1269](https://github.com/ansys/pyprimemesh/pull/1269)
+- Docs: Adding sphinx tags [#1278](https://github.com/ansys/pyprimemesh/pull/1278)
+- Chore: update CHANGELOG for v0.10.3 [#1286](https://github.com/ansys/pyprimemesh/pull/1286)
+- Chore: update CHANGELOG for v0.10.4 [#1302](https://github.com/ansys/pyprimemesh/pull/1302)
+- Doc: Getting Started & ecosystem links [#1304](https://github.com/ansys/pyprimemesh/pull/1304)
+- Doc/fix enum inheritance [#1325](https://github.com/ansys/pyprimemesh/pull/1325)
+- Doc/fix docstrings [#1326](https://github.com/ansys/pyprimemesh/pull/1326)
+- Maint/dropping python 3.10 and 3.11 [#1328](https://github.com/ansys/pyprimemesh/pull/1328)
+- Fix: refactor plotter [#1333](https://github.com/ansys/pyprimemesh/pull/1333)
+- Chore: ADO sync 27R1 [#1367](https://github.com/ansys/pyprimemesh/pull/1367)
+- Chore: update CHANGELOG for v0.10.5 [#1369](https://github.com/ansys/pyprimemesh/pull/1369)
+
+
+### Dependencies
+
+- Build(deps): bump actions/upload-artifact from 6 to 7 [#1231](https://github.com/ansys/pyprimemesh/pull/1231)
+- Build(deps): bump actions/download-artifact from 7.0.0 to 8.0.0 [#1232](https://github.com/ansys/pyprimemesh/pull/1232)
+- Build(deps-dev): bump ansys-sphinx-theme[autoapi] from 1.7.0 to 1.7.1 in the doc-dependencies group [#1233](https://github.com/ansys/pyprimemesh/pull/1233)
+- Build(deps): bump docker/login-action from 3 to 4 [#1244](https://github.com/ansys/pyprimemesh/pull/1244)
+- Build(deps): bump actions/download-artifact from 8.0.0 to 8.0.1 [#1246](https://github.com/ansys/pyprimemesh/pull/1246)
+- Build(deps-dev): bump pytest-cov from 7.0.0 to 7.1.0 in the test-dependencies group [#1258](https://github.com/ansys/pyprimemesh/pull/1258)
+- Build(deps): bump codecov/codecov-action from 5 to 6 [#1261](https://github.com/ansys/pyprimemesh/pull/1261)
+- Build(deps): bump dependabot/fetch-metadata from 2 to 3 [#1262](https://github.com/ansys/pyprimemesh/pull/1262)
+- Build(deps): bump actions/cache from 5 to 5.0.4 [#1266](https://github.com/ansys/pyprimemesh/pull/1266)
+- Build(deps): bump pypa/gh-action-pypi-publish from 1.13.0 to 1.14.0 [#1267](https://github.com/ansys/pyprimemesh/pull/1267)
+- Build(deps-dev): bump the test-dependencies group with 2 updates [#1270](https://github.com/ansys/pyprimemesh/pull/1270)
+- Build(deps-dev): bump pyvista from 0.47.1 to 0.47.3 in the pyvista group across 1 directory [#1271](https://github.com/ansys/pyprimemesh/pull/1271)
+- Build(deps): bump ansys/actions from 10 to 10.2.12 [#1274](https://github.com/ansys/pyprimemesh/pull/1274)
+- Build(deps): bump actions/cache from 5.0.4 to 5.0.5 [#1275](https://github.com/ansys/pyprimemesh/pull/1275)
+- Build(deps): bump actions/labeler from 6 to 6.0.1 [#1279](https://github.com/ansys/pyprimemesh/pull/1279)
+- Build(deps-dev): bump sphinx-gallery from 0.20.0 to 0.21.0 in the doc-dependencies group [#1280](https://github.com/ansys/pyprimemesh/pull/1280)
+- Build(deps): bump actions/labeler from 6.0.1 to 6.1.0 [#1282](https://github.com/ansys/pyprimemesh/pull/1282)
+- Build(deps): bump ansys/actions from 10 to 10.3.0 [#1283](https://github.com/ansys/pyprimemesh/pull/1283)
+- Build(deps-dev): bump ansys-tools-visualization-interface from 0.12.1 to 0.13.1 in the general-dependencies group [#1284](https://github.com/ansys/pyprimemesh/pull/1284)
+- Build(deps-dev): bump pyvista from 0.47.3 to 0.48.0 in the pyvista group [#1285](https://github.com/ansys/pyprimemesh/pull/1285)
+- Build(deps): bump docker/login-action from 4 to 4.1.0 [#1287](https://github.com/ansys/pyprimemesh/pull/1287)
+- Build(deps-dev): bump pyvista from 0.48.0 to 0.48.2 in the pyvista group [#1288](https://github.com/ansys/pyprimemesh/pull/1288)
+- Build(deps): bump ansys/actions from 10.3.0 to 10.3.1 [#1289](https://github.com/ansys/pyprimemesh/pull/1289)
+- Build(deps-dev): bump ansys-sphinx-theme from 1.7.2 to 1.8.0 in the doc-dependencies group [#1290](https://github.com/ansys/pyprimemesh/pull/1290)
+- Build(deps-dev): bump pyvista from 0.48.2 to 0.48.4 in the pyvista group across 1 directory [#1291](https://github.com/ansys/pyprimemesh/pull/1291)
+- Build(deps): bump actions/checkout from 6 to 6.0.2 [#1292](https://github.com/ansys/pyprimemesh/pull/1292)
+- Build(deps): bump docker/login-action from 4.1.0 to 4.2.0 [#1293](https://github.com/ansys/pyprimemesh/pull/1293)
+- Build(deps-dev): bump ansys-tools-visualization-interface from 0.13.1 to 0.13.3 in the general-dependencies group [#1294](https://github.com/ansys/pyprimemesh/pull/1294)
+- Build(deps): bump ansys/actions from 10.3.1 to 10.3.2 [#1295](https://github.com/ansys/pyprimemesh/pull/1295)
+- Build(deps): bump codecov/codecov-action from 6.0.1 to 7.0.0 [#1305](https://github.com/ansys/pyprimemesh/pull/1305)
+- Build(deps-dev): bump pytest from 9.0.3 to 9.1.0 in the test-dependencies group [#1307](https://github.com/ansys/pyprimemesh/pull/1307)
+- Build(deps): bump actions/cache from 5.0.5 to 6.1.0 [#1310](https://github.com/ansys/pyprimemesh/pull/1310)
+- Build(deps): bump actions/checkout from 6.0.3 to 7.0.0 [#1311](https://github.com/ansys/pyprimemesh/pull/1311)
+- Build(deps-dev): bump pytest from 9.1.0 to 9.1.1 in the test-dependencies group across 1 directory [#1312](https://github.com/ansys/pyprimemesh/pull/1312)
+- Build(deps-dev): bump ansys-sphinx-theme from 1.8.2 to 1.9.0 in the doc-dependencies group [#1313](https://github.com/ansys/pyprimemesh/pull/1313)
+- Build(deps): bump ansys/actions from 10.3.2 to 10.3.3 [#1315](https://github.com/ansys/pyprimemesh/pull/1315)
+- Build(deps): bump actions/labeler from 6.1.0 to 6.2.0 [#1316](https://github.com/ansys/pyprimemesh/pull/1316)
+- Build(deps): bump docker/login-action from 4.2.0 to 4.4.0 [#1317](https://github.com/ansys/pyprimemesh/pull/1317)
+- Build(deps): bump actions/checkout from 7.0.0 to 7.0.1 [#1320](https://github.com/ansys/pyprimemesh/pull/1320)
+- Build(deps): bump actions/labeler from 6.2.0 to 7.0.0 [#1321](https://github.com/ansys/pyprimemesh/pull/1321)
+- Build(deps): bump ansys/actions from 10.3.3 to 10.3.5 [#1322](https://github.com/ansys/pyprimemesh/pull/1322)
+- Build(deps): bump pypa/gh-action-pypi-publish from 1.14.0 to 1.14.1 [#1323](https://github.com/ansys/pyprimemesh/pull/1323)
+- Build(deps): bump docker/login-action from 4.4.0 to 4.5.2 [#1329](https://github.com/ansys/pyprimemesh/pull/1329)
+- Build(deps-dev): bump ansys-tools-visualization-interface from 0.13.3 to 0.14.0 in the general-dependencies group [#1330](https://github.com/ansys/pyprimemesh/pull/1330)
+- Build(deps-dev): bump sphinx-autodoc-typehints from 3.1.0 to 3.13.0 in the doc-dependencies group [#1331](https://github.com/ansys/pyprimemesh/pull/1331)
+- Build(deps): bump pypa/gh-action-pypi-publish from 1.14.1 to 1.14.2 [#1334](https://github.com/ansys/pyprimemesh/pull/1334)
+- Build(deps): bump ansys/actions from 10.3.5 to 10.3.6 [#1335](https://github.com/ansys/pyprimemesh/pull/1335)
+- Build(deps): bump docker/login-action from 4.5.2 to 4.6.0 [#1336](https://github.com/ansys/pyprimemesh/pull/1336)
+- Build(deps-dev): bump the doc-dependencies group with 2 updates [#1337](https://github.com/ansys/pyprimemesh/pull/1337)
+- Build(deps): bump ansys/actions from 10.3.6 to 11.0.1 [#1339](https://github.com/ansys/pyprimemesh/pull/1339)
+- Build(deps-dev): update flit-core requirement from <4,>=3.2 to >=3.2,<5 in the general-dependencies group [#1340](https://github.com/ansys/pyprimemesh/pull/1340)
+- Build(deps): bump ansys/actions from 11.0.1 to 11.0.3 [#1346](https://github.com/ansys/pyprimemesh/pull/1346)
+- Build(deps): bump pyvista/setup-headless-display-action from 4 to 5 [#1348](https://github.com/ansys/pyprimemesh/pull/1348)
+- Build(deps-dev): bump sphinx-autodoc-typehints from 3.13.2 to 3.13.4 in the doc-dependencies group across 1 directory [#1349](https://github.com/ansys/pyprimemesh/pull/1349)
+- Build(deps): bump ansys/actions from 11.0.3 to 11.0.5 [#1355](https://github.com/ansys/pyprimemesh/pull/1355)
+- Build(deps-dev): bump joblib from 1.5.3 to 1.6.0 in the general-dependencies group [#1356](https://github.com/ansys/pyprimemesh/pull/1356)
+- Build(deps): bump ansys/actions from 11.0.5 to 11.0.8 [#1359](https://github.com/ansys/pyprimemesh/pull/1359)
+- Build(deps-dev): bump the doc-dependencies group across 1 directory with 2 updates [#1360](https://github.com/ansys/pyprimemesh/pull/1360), [#1389](https://github.com/ansys/pyprimemesh/pull/1389)
+- Build(deps-dev): bump pyvista from 0.48.4 to 0.49.0 in the pyvista group across 1 directory [#1361](https://github.com/ansys/pyprimemesh/pull/1361)
+- Build(deps-dev): bump the doc-dependencies group with 3 updates [#1366](https://github.com/ansys/pyprimemesh/pull/1366)
+- Build(deps-dev): bump the general-dependencies group with 2 updates [#1368](https://github.com/ansys/pyprimemesh/pull/1368)
+- Build(deps-dev): bump sphinx-autodoc-typehints from 3.13.7 to 3.13.8 in the doc-dependencies group [#1370](https://github.com/ansys/pyprimemesh/pull/1370)
+- Build(deps-dev): bump nest-asyncio2 from 1.7.3 to 1.7.4 in the general-dependencies group [#1371](https://github.com/ansys/pyprimemesh/pull/1371)
+- Build(deps): bump actions/upload-artifact from 7.0.1 to 7.0.2 [#1372](https://github.com/ansys/pyprimemesh/pull/1372)
+- Build(deps): bump actions/download-artifact from 8.0.1 to 8.0.2 [#1373](https://github.com/ansys/pyprimemesh/pull/1373)
+- Build(deps-dev): bump sphinx-autodoc-typehints from 3.13.8 to 3.13.9 in the doc-dependencies group [#1374](https://github.com/ansys/pyprimemesh/pull/1374)
+- Build(deps-dev): bump pyvista from 0.49.0 to 0.49.1 in the pyvista group across 1 directory [#1375](https://github.com/ansys/pyprimemesh/pull/1375)
+- Build(deps): bump pypa/gh-action-pypi-publish from 1.14.2 to 1.14.3 [#1379](https://github.com/ansys/pyprimemesh/pull/1379)
+- Build(deps-dev): bump pytest from 9.1.1 to 9.2.0 in the test-dependencies group across 1 directory [#1392](https://github.com/ansys/pyprimemesh/pull/1392)
+- Build(deps-dev): bump pyvista from 0.49.1 to 0.49.2 in the pyvista group across 1 directory [#1393](https://github.com/ansys/pyprimemesh/pull/1393)
+- Build(deps-dev): bump sphinx-autodoc-typehints from 3.17.4 to 3.17.5 in the doc-dependencies group [#1397](https://github.com/ansys/pyprimemesh/pull/1397)
+
+
+### Maintenance
+
+- Chore: add dependabot cooldown settings [#1230](https://github.com/ansys/pyprimemesh/pull/1230)
+- Maint: deploy pr docs if labelled [#1259](https://github.com/ansys/pyprimemesh/pull/1259)
+- Chore: Add CODEOWNERS file [#1276](https://github.com/ansys/pyprimemesh/pull/1276)
+- Chore: Update missing or outdated files [#1309](https://github.com/ansys/pyprimemesh/pull/1309), [#1324](https://github.com/ansys/pyprimemesh/pull/1324)
+- Docs: Update \`\`CONTRIBUTORS.md\`\` with the latest contributors [#1314](https://github.com/ansys/pyprimemesh/pull/1314)
+- Maint: cleanup docstrings [#1341](https://github.com/ansys/pyprimemesh/pull/1341)
+- Chore: Update license metadata in pyproject.toml [#1347](https://github.com/ansys/pyprimemesh/pull/1347)
+- Chore: add dependabot pre-commit configuration [#1383](https://github.com/ansys/pyprimemesh/pull/1383)
+
+
+### Miscellaneous
+
+- Feat: Add support for msh.h5 into lucid [#1149](https://github.com/ansys/pyprimemesh/pull/1149)
+- Addition of extra argument to api from_geometry [#1181](https://github.com/ansys/pyprimemesh/pull/1181)
+
+
+### Test
+
+- Test: Add test for from_geometry [#1228](https://github.com/ansys/pyprimemesh/pull/1228)
+- Chore: Move example download to Ansys tools common [#1277](https://github.com/ansys/pyprimemesh/pull/1277)
+
 ## [0.10.5](https://github.com/ansys/pyprimemesh/releases/tag/v0.10.5) - October 12, 2026
 
 
