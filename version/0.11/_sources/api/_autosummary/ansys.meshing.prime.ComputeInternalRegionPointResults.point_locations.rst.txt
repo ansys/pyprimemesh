@@ -1,0 +1,6 @@
+point\_locations
+================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: ComputeInternalRegionPointResults.point_locations

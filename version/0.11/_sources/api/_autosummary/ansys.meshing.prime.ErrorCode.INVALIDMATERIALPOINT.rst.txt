@@ -1,0 +1,6 @@
+INVALIDMATERIALPOINT
+====================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.INVALIDMATERIALPOINT

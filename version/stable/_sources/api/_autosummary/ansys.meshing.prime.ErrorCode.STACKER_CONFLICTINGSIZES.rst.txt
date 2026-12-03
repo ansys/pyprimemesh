@@ -1,0 +1,6 @@
+STACKER\_CONFLICTINGSIZES
+=========================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.STACKER_CONFLICTINGSIZES

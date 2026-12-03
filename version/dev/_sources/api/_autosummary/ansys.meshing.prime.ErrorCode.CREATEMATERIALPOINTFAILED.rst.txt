@@ -1,0 +1,6 @@
+CREATEMATERIALPOINTFAILED
+=========================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.CREATEMATERIALPOINTFAILED

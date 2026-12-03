@@ -1,0 +1,6 @@
+MERGENODES\_MULTIPARTINPUTNOTSUPPORTED
+======================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.MERGENODES_MULTIPARTINPUTNOTSUPPORTED

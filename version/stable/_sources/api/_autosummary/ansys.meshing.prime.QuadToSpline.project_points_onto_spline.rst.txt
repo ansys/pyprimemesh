@@ -1,0 +1,11 @@
+project\_points\_onto\_spline
+=============================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.QuadToSpline.project_points_onto_spline
+
+.. minigallery::
+   :add-heading: Examples using QuadToSpline.project_points_onto_spline
+
+   ansys.meshing.prime.QuadToSpline.project_points_onto_spline

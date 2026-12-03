@@ -1,0 +1,6 @@
+RADIATOR
+========
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: FluentZoneType.RADIATOR

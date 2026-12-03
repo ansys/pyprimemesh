@@ -1,0 +1,6 @@
+negative\_jacobian\_points
+==========================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: CheckSplineJacobianResults.negative_jacobian_points

@@ -1,0 +1,11 @@
+set\_default
+============
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.SplineParametricProjectionResult.set_default
+
+.. minigallery::
+   :add-heading: Examples using SplineParametricProjectionResult.set_default
+
+   ansys.meshing.prime.SplineParametricProjectionResult.set_default

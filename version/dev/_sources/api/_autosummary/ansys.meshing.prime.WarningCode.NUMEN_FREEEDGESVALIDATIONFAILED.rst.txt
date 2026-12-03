@@ -1,0 +1,6 @@
+NUMEN\_FREEEDGESVALIDATIONFAILED
+================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: WarningCode.NUMEN_FREEEDGESVALIDATIONFAILED

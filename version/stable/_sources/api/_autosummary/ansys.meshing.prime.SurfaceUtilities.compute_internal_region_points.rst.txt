@@ -1,0 +1,11 @@
+compute\_internal\_region\_points
+=================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.SurfaceUtilities.compute_internal_region_points
+
+.. minigallery::
+   :add-heading: Examples using SurfaceUtilities.compute_internal_region_points
+
+   ansys.meshing.prime.SurfaceUtilities.compute_internal_region_points

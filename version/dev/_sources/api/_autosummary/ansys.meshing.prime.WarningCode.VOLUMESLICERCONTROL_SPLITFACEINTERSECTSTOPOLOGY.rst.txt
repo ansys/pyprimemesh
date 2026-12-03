@@ -1,0 +1,6 @@
+VOLUMESLICERCONTROL\_SPLITFACEINTERSECTSTOPOLOGY
+================================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: WarningCode.VOLUMESLICERCONTROL_SPLITFACEINTERSECTSTOPOLOGY

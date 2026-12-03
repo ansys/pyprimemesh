@@ -1,0 +1,6 @@
+STACKER\_NONIDENTICALMESHEDFACESFOUND
+=====================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.STACKER_NONIDENTICALMESHEDFACESFOUND

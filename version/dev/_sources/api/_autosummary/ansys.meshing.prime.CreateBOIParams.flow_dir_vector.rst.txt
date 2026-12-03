@@ -1,0 +1,6 @@
+flow\_dir\_vector
+=================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: CreateBOIParams.flow_dir_vector

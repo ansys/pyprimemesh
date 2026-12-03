@@ -1,0 +1,6 @@
+REVERT
+======
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ProjectWriteOperation.REVERT

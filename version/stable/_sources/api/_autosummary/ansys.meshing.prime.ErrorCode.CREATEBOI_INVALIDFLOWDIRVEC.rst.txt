@@ -1,0 +1,6 @@
+CREATEBOI\_INVALIDFLOWDIRVEC
+============================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.CREATEBOI_INVALIDFLOWDIRVEC

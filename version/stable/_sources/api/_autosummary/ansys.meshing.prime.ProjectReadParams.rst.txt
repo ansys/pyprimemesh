@@ -1,0 +1,32 @@
+.. vale off
+
+ProjectReadParams
+=================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: ProjectReadParams
+
+   
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      ProjectReadParams.print_default
+      ProjectReadParams.set_default
+   
+   
+
+   
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using ProjectReadParams
+
+    ansys.meshing.prime.ProjectReadParams
+
+.. vale on

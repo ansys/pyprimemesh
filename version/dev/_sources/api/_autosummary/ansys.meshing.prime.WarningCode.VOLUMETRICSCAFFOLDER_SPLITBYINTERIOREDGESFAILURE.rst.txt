@@ -1,0 +1,6 @@
+VOLUMETRICSCAFFOLDER\_SPLITBYINTERIOREDGESFAILURE
+=================================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: WarningCode.VOLUMETRICSCAFFOLDER_SPLITBYINTERIOREDGESFAILURE

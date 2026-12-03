@@ -1,0 +1,41 @@
+.. vale off
+
+ExtractMrfVolumeResults
+=======================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: ExtractMrfVolumeResults
+
+   
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      ExtractMrfVolumeResults.print_default
+      ExtractMrfVolumeResults.set_default
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      ExtractMrfVolumeResults.assigned_zone_name
+      ExtractMrfVolumeResults.error_code
+      ExtractMrfVolumeResults.volumes
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using ExtractMrfVolumeResults
+
+    ansys.meshing.prime.ExtractMrfVolumeResults
+
+.. vale on

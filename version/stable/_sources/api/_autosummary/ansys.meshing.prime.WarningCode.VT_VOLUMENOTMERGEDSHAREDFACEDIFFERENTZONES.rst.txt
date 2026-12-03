@@ -1,0 +1,6 @@
+VT\_VOLUMENOTMERGEDSHAREDFACEDIFFERENTZONES
+===========================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: WarningCode.VT_VOLUMENOTMERGEDSHAREDFACEDIFFERENTZONES

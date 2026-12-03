@@ -1,0 +1,11 @@
+get\_part\_bounding\_box\_map
+=============================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.ModelQuery.get_part_bounding_box_map
+
+.. minigallery::
+   :add-heading: Examples using ModelQuery.get_part_bounding_box_map
+
+   ansys.meshing.prime.ModelQuery.get_part_bounding_box_map

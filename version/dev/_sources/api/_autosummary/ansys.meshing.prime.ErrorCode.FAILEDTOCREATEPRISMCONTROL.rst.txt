@@ -1,0 +1,6 @@
+FAILEDTOCREATEPRISMCONTROL
+==========================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.FAILEDTOCREATEPRISMCONTROL

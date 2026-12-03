@@ -1,0 +1,53 @@
+.. vale off
+
+ImportCadParams
+===============
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: ImportCadParams
+
+   
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      ImportCadParams.print_default
+      ImportCadParams.set_default
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      ImportCadParams.ansys_release
+      ImportCadParams.append
+      ImportCadParams.cad_reader_route
+      ImportCadParams.cad_refaceting_params
+      ImportCadParams.cad_update_parameters
+      ImportCadParams.cleanup_temporary_files
+      ImportCadParams.geometry_transfer
+      ImportCadParams.length_unit
+      ImportCadParams.part_creation_type
+      ImportCadParams.prefix_zone_name_by_part_name
+      ImportCadParams.prime_root_path
+      ImportCadParams.refacet
+      ImportCadParams.stitch_tolerance
+      ImportCadParams.use_legacy_naming
+      ImportCadParams.validate_shared_topology
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using ImportCadParams
+
+    ansys.meshing.prime.ImportCadParams
+
+.. vale on

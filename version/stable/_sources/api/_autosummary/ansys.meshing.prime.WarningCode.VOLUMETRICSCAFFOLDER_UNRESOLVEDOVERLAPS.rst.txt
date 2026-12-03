@@ -1,0 +1,6 @@
+VOLUMETRICSCAFFOLDER\_UNRESOLVEDOVERLAPS
+========================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: WarningCode.VOLUMETRICSCAFFOLDER_UNRESOLVEDOVERLAPS

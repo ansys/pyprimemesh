@@ -1,0 +1,41 @@
+.. vale off
+
+ExtractExternalFlowVolumeResults
+================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: ExtractExternalFlowVolumeResults
+
+   
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      ExtractExternalFlowVolumeResults.print_default
+      ExtractExternalFlowVolumeResults.set_default
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      ExtractExternalFlowVolumeResults.assigned_zone_name
+      ExtractExternalFlowVolumeResults.error_code
+      ExtractExternalFlowVolumeResults.volumes
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using ExtractExternalFlowVolumeResults
+
+    ansys.meshing.prime.ExtractExternalFlowVolumeResults
+
+.. vale on

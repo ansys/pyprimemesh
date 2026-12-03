@@ -1,0 +1,11 @@
+create\_face\_zonelet\_by\_facets
+=================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.Part.create_face_zonelet_by_facets
+
+.. minigallery::
+   :add-heading: Examples using Part.create_face_zonelet_by_facets
+
+   ansys.meshing.prime.Part.create_face_zonelet_by_facets

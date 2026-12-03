@@ -1,0 +1,6 @@
+prime\_root\_path
+=================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: ImportCadParams.prime_root_path

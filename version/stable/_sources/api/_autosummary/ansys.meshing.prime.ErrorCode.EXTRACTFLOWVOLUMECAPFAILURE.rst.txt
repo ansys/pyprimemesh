@@ -1,0 +1,6 @@
+EXTRACTFLOWVOLUMECAPFAILURE
+===========================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.EXTRACTFLOWVOLUMECAPFAILURE

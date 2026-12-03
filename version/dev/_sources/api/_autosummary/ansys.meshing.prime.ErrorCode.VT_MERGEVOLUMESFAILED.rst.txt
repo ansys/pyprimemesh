@@ -1,0 +1,6 @@
+VT\_MERGEVOLUMESFAILED
+======================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.VT_MERGEVOLUMESFAILED

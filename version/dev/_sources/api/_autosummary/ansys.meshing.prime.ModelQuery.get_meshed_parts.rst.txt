@@ -1,0 +1,11 @@
+get\_meshed\_parts
+==================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.ModelQuery.get_meshed_parts
+
+.. minigallery::
+   :add-heading: Examples using ModelQuery.get_meshed_parts
+
+   ansys.meshing.prime.ModelQuery.get_meshed_parts

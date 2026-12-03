@@ -1,0 +1,6 @@
+SETFLUENTSOLVERZONETYPEFAILED
+=============================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.SETFLUENTSOLVERZONETYPEFAILED

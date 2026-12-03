@@ -1,0 +1,40 @@
+.. vale off
+
+CheckSplineJacobianParams
+=========================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: CheckSplineJacobianParams
+
+   
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      CheckSplineJacobianParams.print_default
+      CheckSplineJacobianParams.set_default
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      CheckSplineJacobianParams.shell_thickness
+      CheckSplineJacobianParams.zone_name_shell_thickness_pairs
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using CheckSplineJacobianParams
+
+    ansys.meshing.prime.CheckSplineJacobianParams
+
+.. vale on

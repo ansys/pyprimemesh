@@ -1,0 +1,6 @@
+AXIS
+====
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: FluentZoneType.AXIS

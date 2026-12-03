@@ -1,0 +1,11 @@
+get\_volume\_zone\_names\_of\_parts
+===================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.Model.get_volume_zone_names_of_parts
+
+.. minigallery::
+   :add-heading: Examples using Model.get_volume_zone_names_of_parts
+
+   ansys.meshing.prime.Model.get_volume_zone_names_of_parts

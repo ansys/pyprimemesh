@@ -1,0 +1,40 @@
+.. vale off
+
+ComputeInternalRegionPointResults
+=================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: ComputeInternalRegionPointResults
+
+   
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      ComputeInternalRegionPointResults.print_default
+      ComputeInternalRegionPointResults.set_default
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      ComputeInternalRegionPointResults.error_code
+      ComputeInternalRegionPointResults.point_locations
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using ComputeInternalRegionPointResults
+
+    ansys.meshing.prime.ComputeInternalRegionPointResults
+
+.. vale on

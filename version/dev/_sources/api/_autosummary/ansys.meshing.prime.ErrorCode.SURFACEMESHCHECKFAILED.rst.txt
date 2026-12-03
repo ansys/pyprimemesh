@@ -1,0 +1,6 @@
+SURFACEMESHCHECKFAILED
+======================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.SURFACEMESHCHECKFAILED

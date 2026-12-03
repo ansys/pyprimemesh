@@ -1,0 +1,6 @@
+VT\_INTERIOREDGETRACINGFAILED
+=============================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.VT_INTERIOREDGETRACINGFAILED

@@ -1,0 +1,38 @@
+.. vale off
+
+TargetAnsysVersion
+==================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: TargetAnsysVersion
+
+   
+   
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      TargetAnsysVersion.V231
+      TargetAnsysVersion.V232
+      TargetAnsysVersion.V241
+      TargetAnsysVersion.V242
+      TargetAnsysVersion.V251
+      TargetAnsysVersion.V252
+      TargetAnsysVersion.V261
+      TargetAnsysVersion.LATEST
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using TargetAnsysVersion
+
+    ansys.meshing.prime.TargetAnsysVersion
+
+.. vale on
