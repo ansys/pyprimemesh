@@ -182,7 +182,7 @@ for the Ansys Prime Server and install this image.
 
    .. code-block:: pycon
 
-        docker pull ghcr.io/ansys/prime:25.2.0
+        docker pull ghcr.io/ansys/prime:27.1.0
 
 
 Build the Ansys Prime Server linux container
@@ -221,7 +221,7 @@ For example,
 
    .. code-block:: pycon
 
-      $AWP_ROOT252/commonfiles/CPython/3_10/linx64/Release/python/bin/python  build_docker_linux.py $AWP_ROOT252
+      $AWP_ROOT271/commonfiles/CPython/3_13/linx64/Release/python/bin/python  build_docker_linux.py $AWP_ROOT271
 
 3. Check that the image has been created successfully. 
 
