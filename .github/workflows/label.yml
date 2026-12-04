@@ -113,7 +113,7 @@ jobs:
       pull-requests: write # Update the pull request with the fragment
     runs-on: ubuntu-latest
     steps:
-    - uses: ansys/actions/doc-changelog@7410037bfb276c79ae91eb3617b9f5d2876f0c94 # v11.0.8
+    - uses: ansys/actions/doc-changelog@06390ed64756cfc992121a6d6626a811e352c0e9 # v11.2.1
       with:
         token: ${{ secrets.PYANSYS_CI_BOT_TOKEN }}
         bot-user: ${{ secrets.PYANSYS_CI_BOT_USERNAME }}
