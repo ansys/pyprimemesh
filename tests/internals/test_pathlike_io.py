@@ -1,5 +1,6 @@
-# Copyright (C) 2024 - 2026 ANSYS, Inc. and/or its affiliates.
+# Copyright (C) 2024 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
+#
 #
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -21,14 +22,17 @@
 # SOFTWARE.
 
 """Tests for pathlib.Path support on file I/O helpers."""
+
 from pathlib import Path
+from unittest.mock import Mock
 
-from ansys.tools.common.example_download import DownloadManager
-
+from ansys.meshing.prime.internals.client import Client
 import ansys.meshing.prime.internals.config as config
 import ansys.meshing.prime.internals.defaults as defaults
 import ansys.meshing.prime.internals.utils as utils
-from ansys.meshing.prime.internals.client import Client
+from ansys.tools.common.example_download import DownloadManager
+
+# from unittest.mock import Mock
 
 
 def test_to_path_str_accepts_str_and_path(tmp_path):
@@ -98,7 +102,11 @@ def test_container_staging_is_isolated_per_reader(tmp_path):
             with utils.file_read_context(None, second) as inner:
                 assert outer != inner
             # the inner reader's cleanup must leave the outer staged copy alone
-            staged = Path(defaults.get_examples_path(), Path(outer).parent.name, "mixing_elbow.fmd")
+            staged = Path(
+                defaults.get_examples_path(),
+                Path(outer).parent.name,
+                "mixing_elbow.fmd",
+            )
             assert staged.is_file()
             assert staged.read_text() == "one"
         assert not staged.parent.exists()
@@ -113,15 +121,31 @@ def test_exit_survives_already_cleared_downloads(monkeypatch):
     race to unlink the same files when their clients exit.
     """
 
-    def raise_missing(self):
-        raise FileNotFoundError(2, "No such file or directory", "/tmp/mixing_elbow.fmd")
-
-    monkeypatch.setattr(DownloadManager, "clear_download_cache", raise_missing)
+    clear_download_cache = Mock(
+        side_effect=FileNotFoundError(2, "No such file or directory", "/tmp/mixing_elbow.fmd")
+    )
+    monkeypatch.setattr(DownloadManager, "clear_download_cache", clear_download_cache)
     monkeypatch.setenv("PYPRIMEMESH_CLEAR_EXAMPLES", "1")
+    monkeypatch.setattr(config, "using_container", lambda: False)
+    monkeypatch.setattr(config, "has_pim", lambda: False)
 
     client = Client.__new__(Client)
-    client._comm = None
+    communicator = Mock()
+    client._comm = communicator
     client._process = None
     client._local = True
+    client._server_cleanup_targets = []
+    client._atexit_registered = False
 
     client.exit()
+
+    communicator.close.assert_called_once_with()
+    clear_download_cache.assert_called_once_with()
+    assert client._comm is None
+
+    client.exit()
+    # client.exit()
+
+    # communicator.close.assert_called_once_with()
+    # clear_download_cache.assert_called_once_with()
+    # assert client._comm is None

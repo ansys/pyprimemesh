@@ -1,5 +1,6 @@
-# Copyright (C) 2024 - 2026 ANSYS, Inc. and/or its affiliates.
+# Copyright (C) 2024 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
+#
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -37,6 +38,10 @@ def normalize_color(color_rgb_0_255):
     -------
     tuple
         Normalized RGB color in (0.0, 1.0) range.
+
+    Notes
+    -----
+    **This is a beta API**. **The behavior and implementation may change in future**.
     """
     return tuple(c / 255.0 for c in color_rgb_0_255)
 
@@ -59,6 +64,10 @@ def face_geometry_to_usd(face_geom, stage, part_path: str, face_index: int):
     -------
     pxr.UsdGeomMesh or None
         The created mesh prim, or None if no points.
+
+    Notes
+    -----
+    **This is a beta API**. **The behavior and implementation may change in future**.
     """
     try:
         from pxr import Sdf, UsdGeom
@@ -120,6 +129,10 @@ def edge_geometry_to_usd(edge_geom, stage, part_path: str, edge_index: int):
     -------
     pxr.UsdGeomBasisCurves or None
         The created curves prim, or None if no points.
+
+    Notes
+    -----
+    **This is a beta API**. **The behavior and implementation may change in future**.
     """
     try:
         from pxr import Sdf, UsdGeom
@@ -178,6 +191,10 @@ def spline_geometry_to_usd(spline_geom, stage, part_path: str, spline_index: int
     -------
     pxr.UsdGeomPoints or pxr.UsdGeomMesh or None
         The created prim, or None if no points.
+
+    Notes
+    -----
+    **This is a beta API**. **The behavior and implementation may change in future**.
     """
     try:
         from pxr import Sdf, UsdGeom
@@ -240,6 +257,10 @@ def build_stage_from_usd_geom(
     -------
     pxr.Usd.Stage
         The populated USD stage.
+
+    Notes
+    -----
+    **This is a beta API**. **The behavior and implementation may change in future**.
     """
     try:
         from pxr import Usd, UsdGeom
@@ -291,6 +312,10 @@ def export_to_usd(usd_geom_dict: Dict[int, Dict[str, list]], filepath: str) -> N
         as returned by MeshUSD.as_usd().
     filepath : str
         Path to write the USD file (.usd or .usda).
+
+    Notes
+    -----
+    **This is a beta API**. **The behavior and implementation may change in future**.
     """
     stage = build_stage_from_usd_geom(usd_geom_dict)
     stage.Export(filepath)
@@ -323,6 +348,10 @@ def export_usd_viewer_html(
     -------
     pathlib.Path
         Resolved path to the written HTML file.
+
+    Notes
+    -----
+    **This is a beta API**. **The behavior and implementation may change in future**.
     """
     from ansys.tools.visualization_interface import export_usd_to_html
 

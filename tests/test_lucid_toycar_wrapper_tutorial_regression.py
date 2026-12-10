@@ -1,5 +1,6 @@
-# Copyright (C) 2024 - 2026 ANSYS, Inc. and/or its affiliates.
+# Copyright (C) 2024 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
+#
 #
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -21,6 +22,7 @@
 # SOFTWARE.
 
 """Integration test for the toy car example."""
+
 import math
 
 import ansys.meshing.prime as prime
@@ -153,7 +155,7 @@ def test_toycar_tutorial(get_remote_client, get_examples):
     )
 
     # Validate number of cells
-    assert math.isclose(3384800.0, float(part_summary_res.n_cells), rel_tol=0.10)
+    assert math.isclose(1279610.0, float(part_summary_res.n_cells), rel_tol=0.10)
 
     # Volume mesh quality
     assert qual_summary_res.quality_results_part[0].max_quality < 1

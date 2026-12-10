@@ -1,5 +1,6 @@
-# Copyright (C) 2024 - 2026 ANSYS, Inc. and/or its affiliates.
+# Copyright (C) 2024 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
+#
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -20,6 +21,7 @@
 # SOFTWARE.
 
 """Module containing the ``Part`` class."""
+
 from typing import Any
 
 # isort: split
@@ -69,6 +71,7 @@ class Part(_Part):
         self._model = model
         self._print_mesh = False
         self._print_id = False
+        self._name = name
         _Part.__init__(self, model, id, object_id, name)
 
     def __call__(self, *args: Any, **kwds: Any) -> str:
@@ -103,9 +106,9 @@ class Part(_Part):
         )
         for key, value in kwds.items():
             setattr(params, key, value)
-            if key == 'print_mesh':
+            if key == "print_mesh":
                 params.print_mesh = value
-            if key == 'print_id':
+            if key == "print_id":
                 params.print_id = value
         result = _Part.get_summary(self, params)
         return result.message
@@ -177,6 +180,16 @@ class Part(_Part):
     def print_id(self) -> bool:
         """Whether IDs of TopoEntities or zonelets are set to print along with the part summary."""
         return self._print_id
+
+    @property
+    def name(self) -> str:
+        """Name of the part.
+
+        **This is a beta API**. **The behavior and implementation may change in future**.
+        """
+        if self._name is None:
+            self._name = _Part.get_name(self)
+        return self._name
 
     @print_id.setter
     def print_id(self, value: bool):
