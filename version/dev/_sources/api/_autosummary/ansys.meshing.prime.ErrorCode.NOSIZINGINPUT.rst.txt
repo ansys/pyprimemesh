@@ -1,0 +1,6 @@
+NOSIZINGINPUT
+=============
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.NOSIZINGINPUT

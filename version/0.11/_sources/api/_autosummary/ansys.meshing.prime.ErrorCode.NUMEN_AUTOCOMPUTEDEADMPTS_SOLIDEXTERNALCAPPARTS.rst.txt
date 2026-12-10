@@ -1,0 +1,6 @@
+NUMEN\_AUTOCOMPUTEDEADMPTS\_SOLIDEXTERNALCAPPARTS
+=================================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.NUMEN_AUTOCOMPUTEDEADMPTS_SOLIDEXTERNALCAPPARTS

@@ -1,0 +1,6 @@
+SETGLOBALSIZINGPARAMSFAILED
+===========================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.SETGLOBALSIZINGPARAMSFAILED

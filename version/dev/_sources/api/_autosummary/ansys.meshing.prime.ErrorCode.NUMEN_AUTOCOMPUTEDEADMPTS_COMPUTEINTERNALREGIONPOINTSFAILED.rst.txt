@@ -1,0 +1,6 @@
+NUMEN\_AUTOCOMPUTEDEADMPTS\_COMPUTEINTERNALREGIONPOINTSFAILED
+=============================================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.NUMEN_AUTOCOMPUTEDEADMPTS_COMPUTEINTERNALREGIONPOINTSFAILED

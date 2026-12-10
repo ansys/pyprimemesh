@@ -1,0 +1,32 @@
+.. vale off
+
+PartsForPointsParams
+====================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: PartsForPointsParams
+
+   
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      PartsForPointsParams.print_default
+      PartsForPointsParams.set_default
+   
+   
+
+   
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using PartsForPointsParams
+
+    ansys.meshing.prime.PartsForPointsParams
+
+.. vale on

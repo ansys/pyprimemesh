@@ -1,0 +1,11 @@
+set\_default
+============
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.ProjectWriteParams.set_default
+
+.. minigallery::
+   :add-heading: Examples using ProjectWriteParams.set_default
+
+   ansys.meshing.prime.ProjectWriteParams.set_default

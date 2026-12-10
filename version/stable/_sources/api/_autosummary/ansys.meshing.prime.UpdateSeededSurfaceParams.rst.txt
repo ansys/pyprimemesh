@@ -1,0 +1,39 @@
+.. vale off
+
+UpdateSeededSurfaceParams
+=========================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: UpdateSeededSurfaceParams
+
+   
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      UpdateSeededSurfaceParams.print_default
+      UpdateSeededSurfaceParams.set_default
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      UpdateSeededSurfaceParams.copy_seed_surfaces
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using UpdateSeededSurfaceParams
+
+    ansys.meshing.prime.UpdateSeededSurfaceParams
+
+.. vale on

@@ -1,0 +1,33 @@
+.. vale off
+
+QuadToSpline
+============
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: QuadToSpline
+
+   
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      QuadToSpline.check_spline_jacobian
+      QuadToSpline.convert_quad_to_spline
+      QuadToSpline.project_points_onto_spline
+   
+   
+
+   
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using QuadToSpline
+
+    ansys.meshing.prime.QuadToSpline
+
+.. vale on

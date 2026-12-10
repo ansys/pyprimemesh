@@ -1,0 +1,6 @@
+NUMEN\_POLYELEMENTCOUNTVALIDATIONFAILED
+=======================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: WarningCode.NUMEN_POLYELEMENTCOUNTVALIDATIONFAILED

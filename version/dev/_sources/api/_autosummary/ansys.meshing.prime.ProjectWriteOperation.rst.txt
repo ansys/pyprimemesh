@@ -1,0 +1,32 @@
+.. vale off
+
+ProjectWriteOperation
+=====================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: ProjectWriteOperation
+
+   
+   
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      ProjectWriteOperation.CREATE
+      ProjectWriteOperation.REVERT
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using ProjectWriteOperation
+
+    ansys.meshing.prime.ProjectWriteOperation
+
+.. vale on

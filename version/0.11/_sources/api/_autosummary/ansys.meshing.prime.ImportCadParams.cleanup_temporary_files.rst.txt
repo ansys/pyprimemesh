@@ -1,0 +1,6 @@
+cleanup\_temporary\_files
+=========================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: ImportCadParams.cleanup_temporary_files

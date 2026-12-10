@@ -1,0 +1,6 @@
+VOLUMESLICER\_NOINPUTTOPOVOLUMES
+================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.VOLUMESLICER_NOINPUTTOPOVOLUMES

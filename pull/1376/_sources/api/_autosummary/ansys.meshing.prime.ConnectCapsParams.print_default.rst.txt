@@ -1,0 +1,11 @@
+print\_default
+==============
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.ConnectCapsParams.print_default
+
+.. minigallery::
+   :add-heading: Examples using ConnectCapsParams.print_default
+
+   ansys.meshing.prime.ConnectCapsParams.print_default

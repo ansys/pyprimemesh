@@ -1,0 +1,11 @@
+get\_part\_edge\_zonelet\_map
+=============================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.ModelQuery.get_part_edge_zonelet_map
+
+.. minigallery::
+   :add-heading: Examples using ModelQuery.get_part_edge_zonelet_map
+
+   ansys.meshing.prime.ModelQuery.get_part_edge_zonelet_map

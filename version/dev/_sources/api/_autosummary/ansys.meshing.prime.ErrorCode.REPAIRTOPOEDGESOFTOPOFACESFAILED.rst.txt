@@ -1,0 +1,6 @@
+REPAIRTOPOEDGESOFTOPOFACESFAILED
+================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.REPAIRTOPOEDGESOFTOPOFACESFAILED

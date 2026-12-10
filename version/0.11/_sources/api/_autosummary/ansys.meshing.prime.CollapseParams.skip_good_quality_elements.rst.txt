@@ -1,0 +1,6 @@
+skip\_good\_quality\_elements
+=============================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: CollapseParams.skip_good_quality_elements

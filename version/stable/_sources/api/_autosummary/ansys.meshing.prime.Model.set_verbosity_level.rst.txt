@@ -1,0 +1,11 @@
+set\_verbosity\_level
+=====================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.Model.set_verbosity_level
+
+.. minigallery::
+   :add-heading: Examples using Model.set_verbosity_level
+
+   ansys.meshing.prime.Model.set_verbosity_level

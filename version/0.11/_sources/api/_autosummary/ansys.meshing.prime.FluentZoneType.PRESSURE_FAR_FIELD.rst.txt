@@ -1,0 +1,6 @@
+PRESSURE\_FAR\_FIELD
+====================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: FluentZoneType.PRESSURE_FAR_FIELD

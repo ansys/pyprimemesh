@@ -1,0 +1,6 @@
+TOPODECOMPOSITION\_ORIENTTOPOVOLUMESFAILED
+==========================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.TOPODECOMPOSITION_ORIENTTOPOVOLUMESFAILED

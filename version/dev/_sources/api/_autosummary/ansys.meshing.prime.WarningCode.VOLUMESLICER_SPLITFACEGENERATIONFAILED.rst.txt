@@ -1,0 +1,6 @@
+VOLUMESLICER\_SPLITFACEGENERATIONFAILED
+=======================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: WarningCode.VOLUMESLICER_SPLITFACEGENERATIONFAILED

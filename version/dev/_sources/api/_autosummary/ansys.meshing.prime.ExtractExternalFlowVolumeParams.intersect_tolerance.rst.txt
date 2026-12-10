@@ -1,0 +1,6 @@
+intersect\_tolerance
+====================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: ExtractExternalFlowVolumeParams.intersect_tolerance

@@ -1,0 +1,6 @@
+CADIMPORTFMTRANSMOGRIFIEREXENOTFOUND
+====================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.CADIMPORTFMTRANSMOGRIFIEREXENOTFOUND

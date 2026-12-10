@@ -1,0 +1,41 @@
+.. vale off
+
+SplineParametricProjectionResult
+================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: SplineParametricProjectionResult
+
+   
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      SplineParametricProjectionResult.print_default
+      SplineParametricProjectionResult.set_default
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      SplineParametricProjectionResult.element_ids
+      SplineParametricProjectionResult.projected_coordinates
+      SplineParametricProjectionResult.uvs
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using SplineParametricProjectionResult
+
+    ansys.meshing.prime.SplineParametricProjectionResult
+
+.. vale on

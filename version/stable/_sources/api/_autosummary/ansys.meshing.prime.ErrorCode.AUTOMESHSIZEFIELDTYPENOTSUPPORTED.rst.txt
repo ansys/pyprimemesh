@@ -1,0 +1,6 @@
+AUTOMESHSIZEFIELDTYPENOTSUPPORTED
+=================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.AUTOMESHSIZEFIELDTYPENOTSUPPORTED

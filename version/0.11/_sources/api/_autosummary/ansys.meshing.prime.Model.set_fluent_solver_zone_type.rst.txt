@@ -1,0 +1,11 @@
+set\_fluent\_solver\_zone\_type
+===============================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.Model.set_fluent_solver_zone_type
+
+.. minigallery::
+   :add-heading: Examples using Model.set_fluent_solver_zone_type
+
+   ansys.meshing.prime.Model.set_fluent_solver_zone_type

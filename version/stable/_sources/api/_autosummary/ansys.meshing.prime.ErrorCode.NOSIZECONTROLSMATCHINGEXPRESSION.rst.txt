@@ -1,0 +1,6 @@
+NOSIZECONTROLSMATCHINGEXPRESSION
+================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.NOSIZECONTROLSMATCHINGEXPRESSION

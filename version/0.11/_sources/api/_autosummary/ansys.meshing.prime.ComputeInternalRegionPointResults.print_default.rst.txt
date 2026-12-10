@@ -1,0 +1,11 @@
+print\_default
+==============
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.ComputeInternalRegionPointResults.print_default
+
+.. minigallery::
+   :add-heading: Examples using ComputeInternalRegionPointResults.print_default
+
+   ansys.meshing.prime.ComputeInternalRegionPointResults.print_default

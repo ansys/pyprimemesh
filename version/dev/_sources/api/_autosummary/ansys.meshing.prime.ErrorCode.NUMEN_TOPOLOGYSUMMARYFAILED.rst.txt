@@ -1,0 +1,6 @@
+NUMEN\_TOPOLOGYSUMMARYFAILED
+============================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.NUMEN_TOPOLOGYSUMMARYFAILED

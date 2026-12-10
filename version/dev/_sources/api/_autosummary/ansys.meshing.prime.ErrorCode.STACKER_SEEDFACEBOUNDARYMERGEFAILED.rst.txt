@@ -1,0 +1,6 @@
+STACKER\_SEEDFACEBOUNDARYMERGEFAILED
+====================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.STACKER_SEEDFACEBOUNDARYMERGEFAILED

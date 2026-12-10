@@ -1,0 +1,39 @@
+.. vale off
+
+SetFluentSolverZoneTypeResults
+==============================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: SetFluentSolverZoneTypeResults
+
+   
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      SetFluentSolverZoneTypeResults.print_default
+      SetFluentSolverZoneTypeResults.set_default
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      SetFluentSolverZoneTypeResults.error_code
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using SetFluentSolverZoneTypeResults
+
+    ansys.meshing.prime.SetFluentSolverZoneTypeResults
+
+.. vale on

@@ -1,0 +1,6 @@
+NUMEN\_AUTOASSIGNPARTSTOWRAPPEDSOLIDMESHFAILED
+==============================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.NUMEN_AUTOASSIGNPARTSTOWRAPPEDSOLIDMESHFAILED

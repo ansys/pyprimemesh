@@ -1,0 +1,11 @@
+get\_part\_names\_with\_topology
+================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.ModelQuery.get_part_names_with_topology
+
+.. minigallery::
+   :add-heading: Examples using ModelQuery.get_part_names_with_topology
+
+   ansys.meshing.prime.ModelQuery.get_part_names_with_topology

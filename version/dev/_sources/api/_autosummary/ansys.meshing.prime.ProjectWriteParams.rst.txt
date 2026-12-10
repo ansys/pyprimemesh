@@ -1,0 +1,32 @@
+.. vale off
+
+ProjectWriteParams
+==================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: ProjectWriteParams
+
+   
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      ProjectWriteParams.print_default
+      ProjectWriteParams.set_default
+   
+   
+
+   
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using ProjectWriteParams
+
+    ansys.meshing.prime.ProjectWriteParams
+
+.. vale on

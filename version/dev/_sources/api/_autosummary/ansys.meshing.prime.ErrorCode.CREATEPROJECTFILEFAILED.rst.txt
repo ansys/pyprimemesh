@@ -1,0 +1,6 @@
+CREATEPROJECTFILEFAILED
+=======================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.CREATEPROJECTFILEFAILED

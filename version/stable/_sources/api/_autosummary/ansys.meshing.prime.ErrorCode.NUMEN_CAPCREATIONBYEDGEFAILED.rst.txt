@@ -1,0 +1,6 @@
+NUMEN\_CAPCREATIONBYEDGEFAILED
+==============================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.NUMEN_CAPCREATIONBYEDGEFAILED

@@ -1,0 +1,6 @@
+VOLUMESLICERCONTROL\_UNIQUETOPOVOLUMENOTFOUND
+=============================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: WarningCode.VOLUMESLICERCONTROL_UNIQUETOPOVOLUMENOTFOUND

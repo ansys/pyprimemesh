@@ -1,0 +1,11 @@
+get\_unmeshed\_parts
+====================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.ModelQuery.get_unmeshed_parts
+
+.. minigallery::
+   :add-heading: Examples using ModelQuery.get_unmeshed_parts
+
+   ansys.meshing.prime.ModelQuery.get_unmeshed_parts

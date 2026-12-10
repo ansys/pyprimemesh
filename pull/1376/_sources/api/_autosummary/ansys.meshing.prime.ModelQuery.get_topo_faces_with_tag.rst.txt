@@ -1,0 +1,11 @@
+get\_topo\_faces\_with\_tag
+===========================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.ModelQuery.get_topo_faces_with_tag
+
+.. minigallery::
+   :add-heading: Examples using ModelQuery.get_topo_faces_with_tag
+
+   ansys.meshing.prime.ModelQuery.get_topo_faces_with_tag

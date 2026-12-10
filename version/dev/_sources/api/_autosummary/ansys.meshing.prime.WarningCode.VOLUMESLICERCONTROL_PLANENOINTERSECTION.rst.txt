@@ -1,0 +1,6 @@
+VOLUMESLICERCONTROL\_PLANENOINTERSECTION
+========================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: WarningCode.VOLUMESLICERCONTROL_PLANENOINTERSECTION

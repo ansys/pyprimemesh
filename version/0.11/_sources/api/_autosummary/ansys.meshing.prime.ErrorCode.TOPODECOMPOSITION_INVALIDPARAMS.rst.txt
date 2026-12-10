@@ -1,0 +1,6 @@
+TOPODECOMPOSITION\_INVALIDPARAMS
+================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.TOPODECOMPOSITION_INVALIDPARAMS

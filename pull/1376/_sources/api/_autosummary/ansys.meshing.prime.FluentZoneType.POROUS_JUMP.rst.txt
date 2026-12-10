@@ -1,0 +1,6 @@
+POROUS\_JUMP
+============
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: FluentZoneType.POROUS_JUMP

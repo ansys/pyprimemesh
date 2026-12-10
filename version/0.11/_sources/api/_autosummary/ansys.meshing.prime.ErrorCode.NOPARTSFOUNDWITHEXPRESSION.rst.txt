@@ -1,0 +1,6 @@
+NOPARTSFOUNDWITHEXPRESSION
+==========================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.NOPARTSFOUNDWITHEXPRESSION

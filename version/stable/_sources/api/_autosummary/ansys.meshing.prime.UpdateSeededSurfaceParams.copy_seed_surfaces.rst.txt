@@ -1,0 +1,6 @@
+copy\_seed\_surfaces
+====================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: UpdateSeededSurfaceParams.copy_seed_surfaces

@@ -1,0 +1,6 @@
+VOLUMESLICER\_SPLITTOPOVOLUMESFAILED
+====================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.VOLUMESLICER_SPLITTOPOVOLUMESFAILED

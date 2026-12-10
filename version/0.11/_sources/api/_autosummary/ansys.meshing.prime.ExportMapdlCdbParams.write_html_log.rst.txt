@@ -1,0 +1,6 @@
+write\_html\_log
+================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: ExportMapdlCdbParams.write_html_log

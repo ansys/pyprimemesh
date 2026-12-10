@@ -1,0 +1,6 @@
+MERGENODES\_FAILED
+==================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.MERGENODES_FAILED

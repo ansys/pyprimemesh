@@ -1,0 +1,6 @@
+VTMERGEVOLUMESNOSHAREDFACESFOUND
+================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.VTMERGEVOLUMESNOSHAREDFACESFOUND
