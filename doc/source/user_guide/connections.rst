@@ -165,7 +165,7 @@ To perform Fuse operation,
     :width: 200pt
     :align: center
 
-2. Enable the fuse parameters as per your requirement. When use_absolute_tolerance is True,
+2. Enable the fuse parameters as per your requirement. When ``use_absolute_tolerance`` is True,
    provides the gap tolerance or side tolerance value as absolute value.
 
    .. code-block:: python
@@ -185,7 +185,7 @@ To perform Fuse operation,
 
 The fuse_option parameter specifies how to treat the surface when performing fuse operation.
 Here, TRIMONESIDE option deletes the faces to be fused on one side and merges the nodes in the middle location.
-When local_remesh parameter is True, the fused region is meshed after performing fuse operation.
+When ``local_remesh`` parameter is True, the fused region is meshed after performing fuse operation.
 n_layers parameter specifies the number of layers around the region to be fused.
 When separate is True, the fused region is separated.
 

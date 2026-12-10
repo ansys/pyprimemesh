@@ -69,5 +69,10 @@ xyz
 [Zz]onelet
 [Zz]onelets
 fuse_option
+fullname
+[Hh]exahedral
 n_layers
 RELM
+[Rr]emeshed
+[Tt]opofaces?
+[Tt]opovolumes?
