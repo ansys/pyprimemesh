@@ -27,7 +27,7 @@ The following example shows the translation of Abaqus INP file to CDB file forma
        )
        print(import_results)
 
-    The import_abaqus_inp imports the INP file as mesh, extracts simulation specific information from the INP file and
+    The ``import_abaqus_inp`` method imports the INP file as mesh, extracts simulation specific information from the INP file and
     stores the information internally as a JSON document. :class:`ImportAbaqusParams <ansys.meshing.prime.ImportAbaqusParams>`
     allows you to set the parameters for importing the model. The example uses default parameters for importing the model.
 
@@ -249,7 +249,7 @@ The following example shows the translation of Abaqus INP file to K file format:
             prime.ImportAbaqusParams(model),
         )
 
-    The import_abaqus_inp imports the INP file as mesh, extracts simulation specific information from the INP file
+    The ``import_abaqus_inp`` method imports the INP file as mesh, extracts simulation specific information from the INP file
     and stores the information internally as a JSON document.
     :class:`ImportAbaqusParams <ansys.meshing.prime.ImportAbaqusParams>` allows you to set the parameters for importing the model.
     The example uses default parameters for importing the model.
