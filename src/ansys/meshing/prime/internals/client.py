@@ -1,5 +1,6 @@
-# Copyright © 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
+# Copyright (C) 2024 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
+#
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -32,12 +33,12 @@ import signal
 import subprocess  # nosec B404
 from typing import Optional, Union
 
+from ansys.meshing.prime.core.model import Model
 import ansys.meshing.prime.internals.config as config
 import ansys.meshing.prime.internals.defaults as defaults
 import ansys.meshing.prime.internals.utils as utils
-from ansys.meshing.prime.core.model import Model
 
-__all__ = ['Client']
+__all__ = ["Client"]
 
 
 class Client(object):
@@ -59,6 +60,7 @@ class Client(object):
         Id for the Unix Domain Socket (UDS). The default is ``None``.
     client_certs_dir : str, os.PathLike, optional
         Directory containing client certificates for mutual TLS.
+
     Raises
     ------
     ValueError
@@ -80,9 +82,9 @@ class Client(object):
     ):
         """Initialize the client."""
         self._default_model: Model = None
-        local = kwargs.get('local', False)
+        local = kwargs.get("local", False)
         if local and server_process is not None:
-            raise ValueError('Local client cannot be instantiated with a server process')
+            raise ValueError("Local client cannot be instantiated with a server process")
 
         if connection_type == config.ConnectionType.GRPC_INSECURE:
             print("Warning (Client): Modification of these configurations is not recommended.")
@@ -106,7 +108,7 @@ class Client(object):
                         GRPCCommunicator,
                     )
 
-                    channel = kwargs.get('channel', None)
+                    channel = kwargs.get("channel", None)
 
                     if channel is not None:
                         self._comm = GRPCCommunicator(channel=channel, timeout=timeout)
@@ -118,7 +120,7 @@ class Client(object):
                             if client_certs_dir is not None:
                                 transport_mode = "mtls"
                             else:
-                                if os.name == 'nt':
+                                if os.name == "nt":
                                     transport_mode = "wnua"
                                 else:
                                     transport_mode = "uds"
@@ -133,16 +135,16 @@ class Client(object):
                         uds_id=uds_id,
                     )
 
-                    setattr(self, 'port', port)
+                    setattr(self, "port", port)
                 except ImportError as err:
-                    logging.getLogger('PyPrimeMesh').error(
-                        f'Failed to load grpc_communicator with message: {err.msg}'
+                    logging.getLogger("PyPrimeMesh").error(
+                        f"Failed to load grpc_communicator with message: {err.msg}"
                     )
                     raise
                 except ConnectionError:
                     self.exit()
 
-                    logging.getLogger('PyPrimeMesh').error('Failed to connect to PRIME GRPC server')
+                    logging.getLogger("PyPrimeMesh").error("Failed to connect to PRIME GRPC server")
                     raise
             elif communicator_type == "socket":
                 from ansys.meshing.prime.internals.socket_communicator import (
@@ -150,9 +152,9 @@ class Client(object):
                 )
 
                 self._comm = SocketCommunicator(ip=ip, port=port)
-                setattr(self, 'port', port)
+                setattr(self, "port", port)
             else:
-                logging.getLogger('PyPrimeMesh').error(f'Invalid server type: {communicator_type}')
+                logging.getLogger("PyPrimeMesh").error(f"Invalid server type: {communicator_type}")
                 raise
 
         else:
@@ -163,8 +165,8 @@ class Client(object):
 
                 self._comm = PrimeCommunicator()
             except ImportError as err:
-                logging.getLogger('PyPrimeMesh').error(
-                    f'Failed to load prime_communicator with message: {err.msg}'
+                logging.getLogger("PyPrimeMesh").error(
+                    f"Failed to load prime_communicator with message: {err.msg}"
                 )
         if self._process is not None and self._comm is not None:
             try:
@@ -177,9 +179,9 @@ class Client(object):
                         args={},
                     )
                 )
-                self._store_server_cleanup_targets(results.get('hostNames'), results.get('pids'))
+                self._store_server_cleanup_targets(results.get("hostNames"), results.get("pids"))
             except Exception as err:
-                logging.getLogger('PyPrimeMesh').info(
+                logging.getLogger("PyPrimeMesh").info(
                     f"Skipped server cleanup target collection: {err}"
                 )
 
@@ -188,11 +190,11 @@ class Client(object):
         """Get model associated with the client."""
         from ansys.meshing import prime
 
-        if self._default_model is None and hasattr(self._comm, 'models'):
+        if self._default_model is None and hasattr(self._comm, "models"):
             if self._comm.models:
                 model_info = self._comm.models[0]
                 self._default_model = prime.Model(
-                    self._comm, model_info['id'], model_info['index'], "Default"
+                    self._comm, model_info["id"], model_info["index"], "Default"
                 )
 
         if self._default_model is None:
@@ -210,7 +212,7 @@ class Client(object):
         """
         if self._comm is not None:
             result = self._comm.run_on_server(recipe)
-            return result['Results']
+            return result["Results"]
 
     def _store_server_cleanup_targets(self, hostNames, pids):
         """Store launched server host/PID pairs for later in-process cleanup.
@@ -222,14 +224,14 @@ class Client(object):
         pids : list of int
             Process IDs corresponding to the hostnames.
         """
-        logger = logging.getLogger('PyPrimeMesh')
+        logger = logging.getLogger("PyPrimeMesh")
         self._server_cleanup_targets = []
         if not hostNames or not pids or len(hostNames) != len(pids):
             logger.info("Found invalid hostnames and PIDs, skipped server cleanup targets.")
             return
 
         owner_pid = os.getpid()
-        hostname_re = re.compile(r'^[A-Za-z0-9._-]+$')
+        hostname_re = re.compile(r"^[A-Za-z0-9._-]+$")
         seen = set()
         targets = []
         for hostname, pid in zip(hostNames, pids):
@@ -258,7 +260,7 @@ class Client(object):
 
     def _is_local_host(self, hostname):
         host = hostname.lower()
-        if host in ('localhost', '127.0.0.1', '::1'):
+        if host in ("localhost", "127.0.0.1", "::1"):
             return True
         return host == platform.node().lower()
 
@@ -283,7 +285,7 @@ class Client(object):
             return False
 
     def _kill_server_cleanup_targets(self):
-        logger = logging.getLogger('PyPrimeMesh')
+        logger = logging.getLogger("PyPrimeMesh")
         for hostname, pid in self._server_cleanup_targets:
             try:
                 if self._is_local_host(hostname):
@@ -311,7 +313,7 @@ class Client(object):
                         )
                     else:
                         remote = (
-                            f'exe=$(readlink /proc/{pid}/exe 2>/dev/null); '
+                            f"exe=$(readlink /proc/{pid}/exe 2>/dev/null); "
                             f'case "$exe" in *AnsysPrimeServer*) kill -9 {pid};; esac'
                         )
                     ssh_path = shutil.which("ssh")
@@ -348,12 +350,12 @@ class Client(object):
         Examples
         --------
         >>> import ansys.meshing.prime as prime
-        >>> prime_client = prime.launch_prime() # This launches a server process.
+        >>> prime_client = prime.launch_prime()  # This launches a server process.
         >>> model = prime_client.model
         >>> fileio = prime.FileIO(model)
-        >>> result = fileio.read_pmdat('example.pmdat', prime.FileReadParams(model=model))
+        >>> result = fileio.read_pmdat("example.pmdat", prime.FileReadParams(model=model))
         >>> print(result)
-        >>> prime_client.exit() # Sever connection with server and kill the server.
+        >>> prime_client.exit()  # Sever connection with server and kill the server.
         """
         if self._comm is None and self._process is None and not self._server_cleanup_targets:
             return
@@ -381,14 +383,14 @@ class Client(object):
         if self._server_cleanup_targets:
             self._kill_server_cleanup_targets()
         if config.using_container():
-            container_name = getattr(self, 'container_name', None)
+            container_name = getattr(self, "container_name", None)
             if container_name:
                 utils.stop_prime_github_container(container_name)
         elif config.has_pim():
             self.remote_instance.delete()
             self.pim_client.close()
         self._server_cleanup_targets = []
-        clear_examples = bool(int(os.environ.get('PYPRIMEMESH_CLEAR_EXAMPLES', '1')))
+        clear_examples = bool(int(os.environ.get("PYPRIMEMESH_CLEAR_EXAMPLES", "1")))
         if clear_examples:
             try:
                 DownloadManager = utils._get_download_manager()

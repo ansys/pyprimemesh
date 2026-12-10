@@ -1,5 +1,6 @@
-# Copyright © 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
+# Copyright (C) 2024 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
+#
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -20,20 +21,17 @@
 # SOFTWARE.
 
 """Module for managing file inputs and outputs."""
+
 import copy
 import json
 import logging
-import traceback
 from pathlib import Path
+import traceback
 
 # isort: split
 from ansys.meshing.prime.autogen.fileio import FileIO as _FileIO
 
 # isort: split
-import ansys.meshing.prime.core.dynaexportutils as dynaexportutils
-import ansys.meshing.prime.core.fe2ansys_html_log as fe2ansys_html_log
-import ansys.meshing.prime.core.mapdlcdbexportutils as mapdlcdbexportutils
-import ansys.meshing.prime.internals.utils as utils
 from ansys.meshing.prime.autogen.fileiostructs import (
     ExportBoundaryFittedSplineParams,
     ExportFluentCaseParams,
@@ -64,8 +62,12 @@ from ansys.meshing.prime.autogen.fileiostructs import (
     SizeFieldFileReadResults,
     WriteSizeFieldParams,
 )
+import ansys.meshing.prime.core.dynaexportutils as dynaexportutils
+import ansys.meshing.prime.core.fe2ansys_html_log as fe2ansys_html_log
+import ansys.meshing.prime.core.mapdlcdbexportutils as mapdlcdbexportutils
 from ansys.meshing.prime.core.model import Model
 from ansys.meshing.prime.internals import yaml_converter
+import ansys.meshing.prime.internals.utils as utils
 from ansys.meshing.prime.params.primestructs import ErrorCode
 
 
@@ -241,17 +243,20 @@ class FileIO(_FileIO):
 
         cpp_tweaked_keywords = int(
             cpp_customization.get(
-                "tweakingKeywordsTouched", counts.get("cpp_tweaking_keywords_touched", 0) or 0
+                "tweakingKeywordsTouched",
+                counts.get("cpp_tweaking_keywords_touched", 0) or 0,
             )
         )
         cpp_keyopt_updates = int(
             cpp_customization.get(
-                "tweakingKeyoptUpdates", counts.get("cpp_tweaking_keyopt_updates", 0) or 0
+                "tweakingKeyoptUpdates",
+                counts.get("cpp_tweaking_keyopt_updates", 0) or 0,
             )
         )
         cpp_constant_updates = int(
             cpp_customization.get(
-                "tweakingConstantUpdates", counts.get("cpp_tweaking_constant_updates", 0) or 0
+                "tweakingConstantUpdates",
+                counts.get("cpp_tweaking_constant_updates", 0) or 0,
             )
         )
 
@@ -406,7 +411,7 @@ class FileIO(_FileIO):
         Examples
         --------
         >>> import ansys.meshing.prime as prime
-        >>> #connect client to server and get model from it
+        >>> # connect client to server and get model from it
         >>> client = prime.Client(ip="localhost", port=50060)
         >>> model = client.model
         >>> file_io = prime.FileIO(model=model)
@@ -632,7 +637,7 @@ class FileIO(_FileIO):
         Examples
         --------
         >>> import ansys.meshing.prime as prime
-        >>> #connect client to server and get model from it
+        >>> # connect client to server and get model from it
         >>> client = prime.Client(ip="localhost", port=50060)
         >>> model = client.model
         >>> file_io = prime.FileIO(model=model)
@@ -668,7 +673,7 @@ class FileIO(_FileIO):
                     self._model, command_name, self._object_id, args=args
                 )
                 if params.config_settings is None:
-                    params.config_settings = ''
+                    params.config_settings = ""
                 generate_mapdl_commands_error = None
                 generate_mapdl_commands_traceback = None
                 with utils.capture_log_records(self._model.python_logger) as collected_logs:
@@ -762,7 +767,10 @@ class FileIO(_FileIO):
                                                 # Merge payloads returned by multiple parts.
                                                 existing_payload = surface_payloads[kw_key.upper()]
                                                 new_payload = json.loads(payload_str)
-                                                for field, surfaces in new_payload.items():
+                                                for (
+                                                    field,
+                                                    surfaces,
+                                                ) in new_payload.items():
                                                     if existing_payload.get(field) is None:
                                                         existing_payload[field] = surfaces
                                                     else:
@@ -1226,8 +1234,8 @@ class FileIO(_FileIO):
         >>> fileio = prime.FileIO(model=model)
         >>> out_file_path = r"/tmp/output.stl"
         >>> part_ids = [part.id for part in model.parts]
-        >>> export_stl_params=prime.ExportSTLParams(model=model,part_ids=part_ids)
-        >>> results = fileio.export_stl(out_file_path,export_stl_params)
+        >>> export_stl_params = prime.ExportSTLParams(model=model, part_ids=part_ids)
+        >>> results = fileio.export_stl(out_file_path, export_stl_params)
 
         """
         with utils.file_write_context(self._model, file_name) as temp_file_name:

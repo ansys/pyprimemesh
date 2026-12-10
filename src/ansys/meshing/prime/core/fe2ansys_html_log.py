@@ -1,5 +1,6 @@
-# Copyright © 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
+# Copyright (C) 2024 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
+#
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -250,7 +251,10 @@ def _render_abaqus_import_html_log(
     body = (
         banner
         + _warnings_errors_section(
-            log_doc, label="Warnings &amp; Errors", snippet_file_path=inp_file_name, is_export=False
+            log_doc,
+            label="Warnings &amp; Errors",
+            snippet_file_path=inp_file_name,
+            is_export=False,
         )
         + _abaqus_import_summary_section(log_doc, snippet_file_path=inp_file_name)
     )
@@ -344,11 +348,11 @@ def _render(title: str, body: str, out_file_name: str, header_extras: str) -> No
 
 def _page(title: str, body: str, header_extras: str) -> str:
     return (
-        "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n"
-        "<meta charset=\"UTF-8\">\n"
-        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n"
+        '<!DOCTYPE html>\n<html lang="en">\n<head>\n'
+        '<meta charset="UTF-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
         + f"<title>{html.escape(title)}</title>\n<style>{_load_css()}</style>\n"
-        + "</head>\n<body>\n<div class=\"container\">\n"
+        + '</head>\n<body>\n<div class="container">\n'
         + '<div class="header">\n'
         + f"<h1>{html.escape(title)}</h1>\n{header_extras}\n"
         # Filter bar (behavior in fe2ansys_translation_log.js, styles in the .css).
@@ -356,15 +360,21 @@ def _page(title: str, body: str, header_extras: str) -> str:
         ' placeholder="Filter report… (press /)" autocomplete="off"'
         ' spellcheck="false"><span id="tl-clear" class="tl-clear"'
         ' title="clear (Esc)">×</span><span id="tl-count"></span></div>\n'
-        + "</div>\n<div class=\"content\">\n"
+        + '</div>\n<div class="content">\n'
         + body
         # Inline the filter JS so the report stays self-contained (opens offline).
-        + "\n</div>\n</div>\n" + f"<script>{_load_js()}</script>\n" + "</body>\n</html>\n"
+        + "\n</div>\n</div>\n"
+        + f"<script>{_load_js()}</script>\n"
+        + "</body>\n</html>\n"
     )
 
 
 def _warnings_errors_section(
-    log_doc: dict, *, label: str, snippet_file_path: Optional[str] = None, is_export: bool = False
+    log_doc: dict,
+    *,
+    label: str,
+    snippet_file_path: Optional[str] = None,
+    is_export: bool = False,
 ) -> str:
     """Build a Warnings & Errors section with Errors and Warnings tabs."""
     logs = _logs(log_doc)
@@ -448,7 +458,10 @@ def _abaqus_import_summary_section(
     nodes_node = _count_stub("Nodes", _int(counts, "node"))
     # Nsets / Elsets: name-list dropdowns from Map.Keywords (no snippets/links).
     nsets_drop = _names_dropdown(
-        "Nsets", _map_keyword_names(log_doc, "NSET"), _int(counts, "nsets"), empty_note="(no nsets)"
+        "Nsets",
+        _map_keyword_names(log_doc, "NSET"),
+        _int(counts, "nsets"),
+        empty_note="(no nsets)",
     )
     elsets_drop = _names_dropdown(
         "Elsets",
@@ -509,7 +522,10 @@ def _abaqus_import_summary_section(
     )
     sk_children: List[str] = []
     sk_type_branch = _breakdown_branch(
-        "By Abaqus Type", skipped_type_items, "distinct abaqus type", "distinct abaqus types"
+        "By Abaqus Type",
+        skipped_type_items,
+        "distinct abaqus type",
+        "distinct abaqus types",
     )
     if sk_type_branch:
         sk_children.append(sk_type_branch)
@@ -529,7 +545,8 @@ def _abaqus_import_summary_section(
     )
     found_children = [processed_node, skipped_node]
     mesh_lists = _tree(
-        _root_summary("Elements Found", found_total, "processed + skipped"), "".join(found_children)
+        _root_summary("Elements Found", found_total, "processed + skipped"),
+        "".join(found_children),
     )
     mesh_sub = _tree(
         "Imported Mesh",
@@ -613,10 +630,16 @@ def _severity_tree(
     """Build a top-level Warnings/Errors tab with source-location branches."""
     glyph, msg_prefix = _severity_glyphs(severity)
     children = _leaf(
-        _root_summary(f"All {label}", len(all_msgs)), all_msgs, classes="all", prefix=msg_prefix
+        _root_summary(f"All {label}", len(all_msgs)),
+        all_msgs,
+        classes="all",
+        prefix=msg_prefix,
     )
     branch = _by_source_branch(
-        log_doc, severity=severity, snippet_file_path=snippet_file_path, is_export=is_export
+        log_doc,
+        severity=severity,
+        snippet_file_path=snippet_file_path,
+        is_export=is_export,
     )
     if not branch:
         branch = '<div class="empty-note">(none located)</div>'
@@ -641,8 +664,9 @@ def _by_source_branch(
             stream = sp.get("Stream")
             base = offsets.get(stream, 0) if isinstance(stream, str) else 0
             offset = (base or 0) + (sp.get("Offset", 0) or 0)
-            fpath, flabel = snippet_file_path, (
-                os.path.basename(snippet_file_path) if snippet_file_path else (stream or "?")
+            fpath, flabel = (
+                snippet_file_path,
+                (os.path.basename(snippet_file_path) if snippet_file_path else (stream or "?")),
             )
         else:
             offset = sp.get("Offset", 0) or 0
@@ -654,7 +678,9 @@ def _by_source_branch(
     if not leaves:
         return ""
     return _tree(
-        _root_summary("By Source Location", len(leaves)), "".join(leaves), classes="branch"
+        _root_summary("By Source Location", len(leaves)),
+        "".join(leaves),
+        classes="branch",
     )
 
 
@@ -677,7 +703,7 @@ def _located_leaf(
             uri = _file_uri(fpath)
             loc = (
                 f'<a href="{html.escape(uri)}" title="{html.escape(fpath)}">'
-                f'{html.escape(flabel)}</a> @ {offset:,} ({size:,} B)'
+                f"{html.escape(flabel)}</a> @ {offset:,} ({size:,} B)"
             )
         else:
             loc = f"{html.escape(flabel)} @ {offset:,} ({size:,} B)"
@@ -795,7 +821,9 @@ def _skipped_keywords_dropdown(
         # Always render the Skipped Keywords dropdown (even at 0) — absence reads as "unknown".
         return _tree(
             _root_summary(
-                "Skipped Keywords", 0, _plural(0, "distinct keyword", "distinct keywords")
+                "Skipped Keywords",
+                0,
+                _plural(0, "distinct keyword", "distinct keywords"),
             ),
             '<div class="empty-note">(no skipped keywords)</div>',
         )
@@ -813,14 +841,20 @@ def _skipped_keywords_dropdown(
         nodes.append(_tree(_root_summary(keyword, count), body))
     return _tree(
         _root_summary(
-            "Skipped Keywords", total, _plural(len(items), "distinct keyword", "distinct keywords")
+            "Skipped Keywords",
+            total,
+            _plural(len(items), "distinct keyword", "distinct keywords"),
         ),
         "".join(nodes),
     )
 
 
 def _skipped_keyword_occ_leaf(
-    entity: str, keyword: str, span: dict, files: List[dict], snippet_file_path: Optional[str]
+    entity: str,
+    keyword: str,
+    span: dict,
+    files: List[dict],
+    snippet_file_path: Optional[str],
 ) -> str:
     """One Map.Skipped occurrence as a located leaf with a source snippet."""
     msgs = _as_str_list(span.get("Warnings")) or ["Skipped keyword block (no message recorded)"]
@@ -1048,11 +1082,11 @@ def _severity_glyphs(severity: str) -> Tuple[str, str]:
 
 def _crash_banner(heading: str, detail: str = "") -> str:
     """Build a prominent red banner for a crash report."""
-    detail_html = f'<pre>{html.escape(detail)}</pre>' if detail else ""
+    detail_html = f"<pre>{html.escape(detail)}</pre>" if detail else ""
     return (
         '<div class="crash-banner"><span class="crash-glyph">\u2717</span>'
         f'<div class="crash-body"><div class="crash-heading">{html.escape(heading)}</div>'
-        f'{detail_html}</div></div>'
+        f"{detail_html}</div></div>"
     )
 
 
@@ -1078,7 +1112,7 @@ def _file_link_field(label: str, path: Optional[str]) -> str:
     return (
         f'<div class="file-link"><span class="field-label">{html.escape(label)}</span> '
         f'{folder}{sep}<a href="{html.escape(uri)}" title="{html.escape(path)}">'
-        f'{html.escape(name)}</a></div>'
+        f"{html.escape(name)}</a></div>"
     )
 
 
@@ -1095,7 +1129,7 @@ def _folder_link(path: Optional[str]) -> str:
         uri += "/"
     return (
         f'<a class="folder-link" href="{html.escape(uri)}" title="{html.escape(parent)}">'
-        f'\U0001f4c1 {html.escape(name)}</a>'
+        f"\U0001f4c1 {html.escape(name)}</a>"
     )
 
 

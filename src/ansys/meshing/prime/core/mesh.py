@@ -1,5 +1,6 @@
-# Copyright © 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
+# Copyright (C) 2024 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
+#
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -21,16 +22,15 @@
 
 """Process the mesh for visualization in the GUI."""
 
-import enum
-import weakref
 from collections import defaultdict
 from dataclasses import dataclass, field
+import enum
 from types import SimpleNamespace
 from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
+import weakref
 
 import numpy as np
 import pyvista as pv
-from ansys.tools.visualization_interface import MeshObjectPlot
 
 import ansys.meshing.prime as prime
 from ansys.meshing.prime.autogen.meshinfo import MeshInfo
@@ -41,6 +41,7 @@ from ansys.meshing.prime.autogen.meshinfostructs import (
 )
 from ansys.meshing.prime.core.part import Part
 from ansys.meshing.prime.internals.comm_manager import CommunicationManager
+from ansys.tools.visualization_interface import MeshObjectPlot
 
 
 class ColorByType(enum.IntEnum):
@@ -2125,7 +2126,8 @@ class Mesh(MeshInfo):
                     part_id, facet_result.face_connectivity_result_per_part[i], j
                 )
                 for j in range(
-                    0, len(facet_result.face_connectivity_result_per_part[i].face_zonelet_ids)
+                    0,
+                    len(facet_result.face_connectivity_result_per_part[i].face_zonelet_ids),
                 )
             ]
 
@@ -2134,7 +2136,8 @@ class Mesh(MeshInfo):
                     part_id, facet_result.edge_connectivity_result_per_part[i], j
                 )
                 for j in range(
-                    0, len(facet_result.edge_connectivity_result_per_part[i].edge_zonelet_ids)
+                    0,
+                    len(facet_result.edge_connectivity_result_per_part[i].edge_zonelet_ids),
                 )
             ]
 
@@ -3049,7 +3052,8 @@ class MeshUSD(MeshInfo):
                     part_id, facet_result.face_connectivity_result_per_part[i], j
                 )
                 for j in range(
-                    0, len(facet_result.face_connectivity_result_per_part[i].face_zonelet_ids)
+                    0,
+                    len(facet_result.face_connectivity_result_per_part[i].face_zonelet_ids),
                 )
             ]
 
@@ -3058,7 +3062,8 @@ class MeshUSD(MeshInfo):
                     part_id, facet_result.edge_connectivity_result_per_part[i], j
                 )
                 for j in range(
-                    0, len(facet_result.edge_connectivity_result_per_part[i].edge_zonelet_ids)
+                    0,
+                    len(facet_result.edge_connectivity_result_per_part[i].edge_zonelet_ids),
                 )
             ]
 
