@@ -21,7 +21,7 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-"""Provide example files used by the test suite."""
+"""Provides functions for downloading unit test example files."""
 
 import os
 from typing import Optional, Union

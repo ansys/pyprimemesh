@@ -30,6 +30,7 @@
 * [Revathy Venugopal](https://github.com/Revathyvenugopal162)
 * [Roberto Pastor Muela](https://github.com/RobPasMue)
 * [schadha78](https://github.com/schadha78)
+* [Shubham Shevale](https://github.com/shubhamshevale29)
 * [srpyprime](https://github.com/srpyprime)
 * [Subha Nayak](https://github.com/subhnayak)
 * [Sébastien Morais](https://github.com/SMoraisAnsys)

@@ -2,7 +2,6 @@
 # SPDX-License-Identifier: MIT
 #
 #
-#
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
 # in the Software without restriction, including without limitation the rights
@@ -83,7 +82,12 @@ class DisplayMeshType(enum.IntEnum):
 
 
 class SelectionTarget(enum.IntEnum):
-    """Which kinds of display entity respond to picking."""
+    """Which kinds of display entity respond to picking.
+
+    Notes
+    -----
+    **This is a beta class**. **The behavior and implementation may change in future**.
+    """
 
     #: Only faces are selectable, so an edge in front of a face is clicked through.
     #: This is the opening state, matching the unpressed (state 0) selection button.
@@ -98,6 +102,10 @@ class FaceConnectivity(enum.IntEnum):
     """How a displayed face connects to the volumes of its part.
 
     The value is the number of volumes the face bounds, capped at ``SHARED``.
+
+    Notes
+    -----
+    **This is a beta class**. **The behavior and implementation may change in future**.
     """
 
     #: Bounds no volume, such as a midsurface or another sheet body.
@@ -174,6 +182,10 @@ def selectable_display_types(target: SelectionTarget) -> tuple:
     -------
     tuple
         Display types eligible for selection.
+
+    Notes
+    -----
+    **This is a beta API**. **The behavior and implementation may change in future**.
     """
     if target == SelectionTarget.FACES:
         return FACE_DISPLAY_MESH_TYPES
@@ -197,6 +209,10 @@ class DisplayEntityKey:
         Display type of the entity.
     entity_id : int
         Prime ID of the entity, such as a topo-face ID or face-zonelet ID.
+
+    Notes
+    -----
+    **This is a beta class**. **The behavior and implementation may change in future**.
     """
 
     part_id: int
@@ -256,16 +272,22 @@ class DisplayMeshInfo:
         Triangulated geometry to shade in place of the facets themselves. This is
         set only for zonelets that VTK cannot tessellate acceptably on its own. For
         more information, see :func:`Mesh.get_face_polydata`.
+
+        **This is a beta parameter**. **The behavior and name may change in the future**.
     element_edges : pv.PolyData, default: None
         Element outlines to draw as separate line geometry. This is set only for
         zonelets whose outlines cannot be drawn by the face actor itself. For more
         information, see :func:`Mesh.get_face_polydata`.
+
+        **This is a beta parameter**. **The behavior and name may change in the future**.
     connectivity : int, default: None
         How the entity connects to the rest of its part. For topology edges this is
         the Prime topology edge type, and for faces it is the number of volumes the
         face bounds, as classified by :class:`FaceConnectivity`. Mesh edge zonelets
         are not yet classified and stay ``None``. Face connectivity needs extra server
         queries, so it stays ``None`` until :func:`classify_face_connectivity` fills it in.
+
+        **This is a beta parameter**. **The behavior and name may change in the future**.
     """
 
     def __init__(
@@ -295,7 +317,10 @@ class DisplayMeshInfo:
 
     @property
     def key(self) -> DisplayEntityKey:
-        """Return the model-unique key of this display entity."""
+        """Return the model-unique key of this display entity.
+
+        **This is a beta API**. **The behavior and implementation may change in future**.
+        """
         return DisplayEntityKey(
             part_id=self.part_id,
             display_mesh_type=self.display_mesh_type,
@@ -326,6 +351,10 @@ class RenderBatch:
         Per-cell colors to fall back on when no explicit coloring mode is active.
         This keeps connectivity-colored edges from being recolored by a palette
         when a face is selected.
+
+    Notes
+    -----
+    **This is a beta class**. **The behavior and implementation may change in future**.
     """
 
     def __init__(
@@ -494,6 +523,10 @@ class ModelRenderData:
         Spline control point geometry. Defaults to an empty list.
     splines : List, default: None
         Spline surface geometry. Defaults to an empty list.
+
+    Notes
+    -----
+    **This is a beta class**. **The behavior and implementation may change in future**.
     """
 
     batches: Dict[str, Dict[DisplayMeshType, RenderBatch]]
@@ -807,6 +840,10 @@ def default_color_key(info: DisplayMeshInfo) -> int:
     -------
     int
         Value to take the color from.
+
+    Notes
+    -----
+    **This is a beta API**. **The behavior and implementation may change in future**.
     """
     mesh_type = info.display_mesh_type
     if mesh_type == DisplayMeshType.TOPOEDGE:
@@ -834,6 +871,10 @@ def connectivity_color(info: DisplayMeshInfo) -> List[int]:
     -------
     List[int]
         RGB color of the entity, gray when its connectivity is unknown.
+
+    Notes
+    -----
+    **This is a beta API**. **The behavior and implementation may change in future**.
     """
     if info.connectivity is None:
         return list(UNKNOWN_CONNECTIVITY_COLOR)
@@ -879,6 +920,10 @@ def classify_face_connectivity(model, infos: Iterable[DisplayMeshInfo]) -> None:
         Model owning the parts that the faces belong to.
     infos : Iterable[DisplayMeshInfo]
         Display entities to classify. Entities that are not faces are ignored.
+
+    Notes
+    -----
+    **This is a beta API**. **The behavior and implementation may change in future**.
     """
     pending: Dict[int, List[DisplayMeshInfo]] = defaultdict(list)
     for info in infos:
@@ -917,6 +962,10 @@ def entity_color(info: DisplayMeshInfo, color_type: ColorByType = None):
     -------
     np.ndarray
         RGB color of the entity.
+
+    Notes
+    -----
+    **This is a beta API**. **The behavior and implementation may change in future**.
     """
     num_colors = int(color_matrix.size / 3)
     if color_type == ColorByType.CONNECTIVITY:
@@ -958,6 +1007,10 @@ def compute_entity_colors(
     ------
     KeyError
         If any render entity ID has no matching display information.
+
+    Notes
+    -----
+    **This is a beta API**. **The behavior and implementation may change in future**.
     """
     render_entity_ids = np.asarray(render_entity_ids, dtype=np.int64)
     if render_entity_ids.size == 0:
@@ -1211,6 +1264,10 @@ def build_face_render_batches(
     -------
     Dict[DisplayMeshType, RenderBatch]
         Pickable batch of each display type, merged across parts.
+
+    Notes
+    -----
+    **This is a beta API**. **The behavior and implementation may change in future**.
     """
     grouped: Dict[
         DisplayMeshType,
@@ -1245,6 +1302,10 @@ def build_element_edge_batches(
     -------
     Dict[DisplayMeshType, RenderBatch]
         Non-pickable outline batch of each owning face display type.
+
+    Notes
+    -----
+    **This is a beta API**. **The behavior and implementation may change in future**.
     """
     grouped: Dict[
         DisplayMeshType,
@@ -1282,6 +1343,10 @@ def build_element_edge_mesh(face_entries: Iterable) -> "pv.PolyData":
     -------
     pv.PolyData
         Every element outline merged into a single mesh.
+
+    Notes
+    -----
+    **This is a beta API**. **The behavior and implementation may change in future**.
     """
     batches = build_element_edge_batches(face_entries)
     return _merge_geometry([batch.mesh for batch in batches.values()])
@@ -1302,6 +1367,10 @@ def build_edge_render_batches(
     -------
     Dict[DisplayMeshType, RenderBatch]
         Batch of each edge display type, merged across parts.
+
+    Notes
+    -----
+    **This is a beta API**. **The behavior and implementation may change in future**.
     """
     grouped = defaultdict(list)
     for entry in edge_entries:
@@ -1365,6 +1434,10 @@ def build_edge_render_mesh(edge_entries: Iterable) -> "pv.PolyData":
     -------
     pv.PolyData
         Every edge batch merged into a single mesh.
+
+    Notes
+    -----
+    **This is a beta API**. **The behavior and implementation may change in future**.
     """
     batches = build_edge_render_batches(edge_entries)
     return _merge_geometry([batch.mesh for batch in batches.values()])
@@ -2232,12 +2305,7 @@ class Mesh(MeshInfo):
                     lines, n_lines = _facet_edge_lines(block, n_cells, len(vertices))
                     if n_lines:
                         grouped_raw_outlines[display_mesh_type].append(
-                            (
-                                vertices,
-                                lines,
-                                n_lines,
-                                info,
-                            )
+                            (vertices, lines, n_lines, info)
                         )
                 else:
                     grouped_raw[display_mesh_type].append((vertices, block, n_cells, info))
@@ -2246,12 +2314,7 @@ class Mesh(MeshInfo):
                     lines, n_lines = _facet_edge_lines(block, n_cells, len(vertices))
                     if n_lines:
                         grouped_raw_facets[display_mesh_type].append(
-                            (
-                                vertices,
-                                lines,
-                                n_lines,
-                                info,
-                            )
+                            (vertices, lines, n_lines, info)
                         )
 
             # A face scope selects faces only, so drawing the rest of the part's edges
@@ -2309,6 +2372,10 @@ class Mesh(MeshInfo):
         ModelRenderData
             Merged render batches, along with any spline control points and
             surfaces.
+
+        Notes
+        -----
+        **This is a beta API**. **The behavior and implementation may change in future**.
         """
         if part_ids is None:
             part_ids = [part.id for part in self._model.parts]
@@ -2365,6 +2432,10 @@ class Mesh(MeshInfo):
         ModelRenderData
             Render batches holding only the scoped entities. Batches are empty when
             the scope matches nothing.
+
+        Notes
+        -----
+        **This is a beta API**. **The behavior and implementation may change in future**.
         """
         parts = self._model.control_data.get_scope_parts(scope)
         if scope.entity_type != prime.ScopeEntity.FACEZONELETS:
@@ -2433,6 +2504,10 @@ class Mesh(MeshInfo):
         tuple
             ``(MeshObjectPlot, DisplayMeshInfo)`` pair of each entry, skipping
             empty ones.
+
+        Notes
+        -----
+        **This is a beta API**. **The behavior and implementation may change in future**.
         """
         source = self.as_polydata() if polydata is None else polydata
         for part_data in source.values():
@@ -2460,6 +2535,10 @@ class Mesh(MeshInfo):
         Dict[str, Dict[DisplayMeshType, RenderBatch]]
             Batches of each display type under the ``faces``, ``edges``, and
             ``element_edges`` categories.
+
+        Notes
+        -----
+        **This is a beta API**. **The behavior and implementation may change in future**.
         """
         if scope is None and not update and self._model_render_data is not None:
             return self._model_render_data.batches
@@ -2555,6 +2634,10 @@ class FaceGeometry:
         Type of mesh entity.
     has_mesh : bool
         Whether this face has actual mesh elements.
+
+    Notes
+    -----
+    **This is a beta class**. **The behavior and implementation may change in future**.
     """
 
     def __init__(
@@ -2602,6 +2685,10 @@ class EdgeGeometry:
         Edge zonelet ID.
     display_mesh_type : DisplayMeshType
         Type of mesh entity (typically EDGEZONELET or TOPOEDGE).
+
+    Notes
+    -----
+    **This is a beta class**. **The behavior and implementation may change in future**.
     """
 
     def __init__(
@@ -2639,6 +2726,10 @@ class SplineGeometry:
         ID of the spline.
     geom_type : DisplayMeshType
         Either SPLINECONTROLPOINTS or SPLINESURFACE.
+
+    Notes
+    -----
+    **This is a beta class**. **The behavior and implementation may change in future**.
     """
 
     def __init__(self, points, color, part_id, spline_id, geom_type):
@@ -2661,6 +2752,10 @@ class MeshUSD(MeshInfo):
     ----------
     model : CommunicationManager
         Model to process.
+
+    Notes
+    -----
+    **This is a beta class**. **The behavior and implementation may change in future**.
     """
 
     def __init__(self, model: CommunicationManager):

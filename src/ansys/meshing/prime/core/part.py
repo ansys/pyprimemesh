@@ -2,7 +2,6 @@
 # SPDX-License-Identifier: MIT
 #
 #
-#
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
 # in the Software without restriction, including without limitation the rights
@@ -72,6 +71,7 @@ class Part(_Part):
         self._model = model
         self._print_mesh = False
         self._print_id = False
+        self._name = name
         _Part.__init__(self, model, id, object_id, name)
 
     def __call__(self, *args: Any, **kwds: Any) -> str:
@@ -180,6 +180,16 @@ class Part(_Part):
     def print_id(self) -> bool:
         """Whether IDs of TopoEntities or zonelets are set to print along with the part summary."""
         return self._print_id
+
+    @property
+    def name(self) -> str:
+        """Name of the part.
+
+        **This is a beta API**. **The behavior and implementation may change in future**.
+        """
+        if self._name is None:
+            self._name = _Part.get_name(self)
+        return self._name
 
     @print_id.setter
     def print_id(self, value: bool):
