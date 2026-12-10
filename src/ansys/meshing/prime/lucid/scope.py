@@ -1,5 +1,6 @@
-# Copyright © 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
+# Copyright (C) 2024 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
+#
 #
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -21,6 +22,7 @@
 # SOFTWARE.
 
 """Module for Lucid Scope for operation on surfaces functionality."""
+
 from typing import Iterable
 
 from ansys.meshing.prime.autogen.controlstructs import (

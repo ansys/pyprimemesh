@@ -1,5 +1,6 @@
-# Copyright © 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
+# Copyright (C) 2024 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
+#
 #
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -25,11 +26,11 @@
 import os
 from typing import TYPE_CHECKING
 
-from ansys.tools.visualization_interface.backends.pyvista.widgets import PlotterWidget
 from vtk import vtkPNGReader
 
 from ansys.meshing.prime.core.mesh import DisplayMeshInfo, DisplayMeshType
 from ansys.meshing.prime.graphics.widgets.toolbar import ToolbarButton
+from ansys.tools.visualization_interface.backends.pyvista.widgets import PlotterWidget
 
 if TYPE_CHECKING:
     from ansys.meshing.prime.graphics.plotter import PrimePlotter
@@ -107,7 +108,7 @@ class PickedInfo(ToolbarButton, PlotterWidget):
 
         if mesh_info.zone_id > 0:
             zone_name = mesh_info.zone_name or "<unknown>"
-            message += f"\nZone Id : {mesh_info.zone_id}, " f"Zone Name : {zone_name}"
+            message += f"\nZone Id : {mesh_info.zone_id}, Zone Name : {zone_name}"
 
         return message
 

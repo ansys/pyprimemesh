@@ -1,5 +1,6 @@
-# Copyright © 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
+# Copyright (C) 2024 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
+#
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -73,15 +74,17 @@ class YamlParser:
         Args:
             text: YAML content as string
 
-        Returns:
+        Returns
+        -------
             Parsed data as Python dict
 
-        Raises:
+        Raises
+        ------
             YamlParseError: If syntax is invalid
         """
         # Normalize line endings and split
-        text = text.replace('\r\n', '\n').replace('\r', '\n')
-        self.lines = text.split('\n')
+        text = text.replace("\r\n", "\n").replace("\r", "\n")
+        self.lines = text.split("\n")
         self.line_num = 0
         return self._parse_dict(0)
 
@@ -92,22 +95,23 @@ class YamlParser:
         Args:
             filepath: Path to YAML file
 
-        Returns:
+        Returns
+        -------
             Parsed data as Python dict
         """
         path = Path(filepath)
         if not path.exists():
             raise FileNotFoundError(f"YAML file not found: {filepath}")
 
-        with path.open('r', encoding='utf-8') as f:
+        with path.open("r", encoding="utf-8") as f:
             content = f.read()
 
         return self.parse(content)
 
     def _get_indent(self, line: str) -> int:
         """Count leading spaces (tabs converted to 2 spaces)."""
-        expanded = line.replace('\t', '  ')
-        return len(expanded) - len(expanded.lstrip(' '))
+        expanded = line.replace("\t", "  ")
+        return len(expanded) - len(expanded.lstrip(" "))
 
     def _strip_comment(self, line: str) -> str:
         """Remove # comments (preserving # inside quotes)."""
@@ -125,12 +129,12 @@ class YamlParser:
                 result.append(char)
             elif char == '"' and not in_single_quote:
                 # Check if escaped
-                if i > 0 and line[i - 1] == '\\':
+                if i > 0 and line[i - 1] == "\\":
                     result.append(char)
                 else:
                     in_double_quote = not in_double_quote
                     result.append(char)
-            elif char == '#' and not in_single_quote and not in_double_quote:
+            elif char == "#" and not in_single_quote and not in_double_quote:
                 # Found unquoted comment - stop here
                 break
             else:
@@ -138,7 +142,7 @@ class YamlParser:
 
             i += 1
 
-        return ''.join(result).rstrip()
+        return "".join(result).rstrip()
 
     def _parse_value(self, value_str: str) -> Union[str, int, float, bool, None]:
         """Convert string to appropriate Python type."""
@@ -148,13 +152,13 @@ class YamlParser:
             return None
 
         # Null/None
-        if value_str in ('null', 'Null', 'NULL', '~', ''):
+        if value_str in ("null", "Null", "NULL", "~", ""):
             return None
 
         # Boolean
-        if value_str in ('true', 'True', 'TRUE'):
+        if value_str in ("true", "True", "TRUE"):
             return True
-        if value_str in ('false', 'False', 'FALSE'):
+        if value_str in ("false", "False", "FALSE"):
             return False
 
         # Quoted string - remove quotes
@@ -163,18 +167,18 @@ class YamlParser:
         ):
             # Unescape common escape sequences
             unquoted = value_str[1:-1]
-            unquoted = unquoted.replace('\\n', '\n')
-            unquoted = unquoted.replace('\\t', '\t')
-            unquoted = unquoted.replace('\\r', '\r')
+            unquoted = unquoted.replace("\\n", "\n")
+            unquoted = unquoted.replace("\\t", "\t")
+            unquoted = unquoted.replace("\\r", "\r")
             unquoted = unquoted.replace('\\"', '"')
             unquoted = unquoted.replace("\\'", "'")
-            unquoted = unquoted.replace('\\\\', '\\')
+            unquoted = unquoted.replace("\\\\", "\\")
             return unquoted
 
         # Number (int or float)
         try:
             # Try int first
-            if '.' not in value_str and 'e' not in value_str.lower():
+            if "." not in value_str and "e" not in value_str.lower():
                 return int(value_str)
             # Try float
             return float(value_str)
@@ -182,7 +186,7 @@ class YamlParser:
             pass
 
         # Inline flow mapping: {k: v, k: v, ...}
-        if value_str.startswith('{') and value_str.endswith('}'):
+        if value_str.startswith("{") and value_str.endswith("}"):
             return self._parse_flow_mapping(value_str)
 
         # Return as string
@@ -199,23 +203,23 @@ class YamlParser:
         depth = 0
         current = []
         for ch in inner:
-            if ch in ('{', '['):
+            if ch in ("{", "["):
                 depth += 1
                 current.append(ch)
-            elif ch in ('}', ']'):
+            elif ch in ("}", "]"):
                 depth -= 1
                 current.append(ch)
-            elif ch == ',' and depth == 0:
-                parts.append(''.join(current).strip())
+            elif ch == "," and depth == 0:
+                parts.append("".join(current).strip())
                 current = []
             else:
                 current.append(ch)
         if current:
-            parts.append(''.join(current).strip())
+            parts.append("".join(current).strip())
         for part in parts:
-            if ':' not in part:
+            if ":" not in part:
                 continue
-            k, _, v = part.partition(':')
+            k, _, v = part.partition(":")
             result[self._parse_value(k.strip())] = self._parse_value(v.strip())
         return result
 
@@ -223,7 +227,8 @@ class YamlParser:
         """
         Peek at next non-empty, non-comment line without consuming it.
 
-        Returns:
+        Returns
+        -------
             (indent, stripped_line) or None if no more lines
         """
         save_line_num = self.line_num
@@ -270,21 +275,21 @@ class YamlParser:
                 )
 
             # Must have a colon for key-value
-            if ':' not in stripped:
+            if ":" not in stripped:
                 raise YamlParseError(
                     f"Line {self.line_num + 1}: Expected key:value, got: '{stripped}'"
                 )
 
             # Parse key and value
-            key, _, value = stripped.partition(':')
+            key, _, value = stripped.partition(":")
             key = key.strip()
             value = value.strip()
 
             self.line_num += 1
 
             # Multi-line string (| or >)
-            if value in ('|', '>'):
-                result[key] = self._parse_multiline(base_indent, fold=(value == '>'))
+            if value in ("|", ">"):
+                result[key] = self._parse_multiline(base_indent, fold=(value == ">"))
                 continue
 
             # Empty value - check next line
@@ -298,10 +303,10 @@ class YamlParser:
                 next_indent, next_stripped = peek
 
                 # List follows
-                if next_indent > base_indent and next_stripped.startswith('-'):
+                if next_indent > base_indent and next_stripped.startswith("-"):
                     result[key] = self._parse_list(next_indent)
                 # Nested dict follows
-                elif next_indent > base_indent and ':' in next_stripped:
+                elif next_indent > base_indent and ":" in next_stripped:
                     result[key] = self._parse_dict(next_indent)
                 else:
                     result[key] = None
@@ -323,7 +328,8 @@ class YamlParser:
             base_indent: The indent level of the '-'
             initial_dict: Dictionary with first property already parsed
 
-        Returns:
+        Returns
+        -------
             Complete dictionary with all properties
         """
         result = initial_dict.copy()
@@ -344,30 +350,30 @@ class YamlParser:
                 break
 
             # Stop if we hit another list item
-            if stripped.startswith('-'):
+            if stripped.startswith("-"):
                 break
 
             # Must be a key:value at proper indent
-            if ':' not in stripped:
+            if ":" not in stripped:
                 break
 
-            key, _, value = stripped.partition(':')
+            key, _, value = stripped.partition(":")
             key = key.strip()
             value = value.strip()
 
             self.line_num += 1
 
             # Handle multi-line string
-            if value in ('|', '>'):
-                result[key] = self._parse_multiline(indent, fold=(value == '>'))
+            if value in ("|", ">"):
+                result[key] = self._parse_multiline(indent, fold=(value == ">"))
             # Empty value - check for nested structure
             elif not value:
                 peek = self._peek_next_line(indent)
                 if peek and peek[0] > indent:
                     next_indent, next_stripped = peek
-                    if next_stripped.startswith('-'):
+                    if next_stripped.startswith("-"):
                         result[key] = self._parse_list(peek[0])
-                    elif ':' in next_stripped:
+                    elif ":" in next_stripped:
                         # Parse nested dict (e.g., when: followed by TYPE: ELEMENT)
                         result[key] = self._parse_dict(peek[0])
                     else:
@@ -401,7 +407,7 @@ class YamlParser:
 
             # Must start with '-' at base indent level
             if indent == base_indent:
-                if not stripped.startswith('-'):
+                if not stripped.startswith("-"):
                     # Not a list item anymore
                     break
 
@@ -410,13 +416,13 @@ class YamlParser:
                 self.line_num += 1
 
                 # Case 1: Inline simple value (e.g., "- item")
-                if value and ':' not in value:
+                if value and ":" not in value:
                     result.append(self._parse_value(value))
                     continue
 
                 # Case 2: Inline dict (e.g., "- key: value" or "- when:")
-                if value and ':' in value:
-                    key, _, val = value.partition(':')
+                if value and ":" in value:
+                    key, _, val = value.partition(":")
                     key = key.strip()
                     val = val.strip()
 
@@ -430,7 +436,7 @@ class YamlParser:
                             next_indent, next_stripped = peek
 
                             # Next line is indented dict content (e.g., TYPE: ELEMENT under when:)
-                            if ':' in next_stripped and not next_stripped.startswith('-'):
+                            if ":" in next_stripped and not next_stripped.startswith("-"):
                                 # Parse the nested dict as the value for this key
                                 nested_dict = self._parse_dict(peek[0])
                                 item_dict = {key: nested_dict}
@@ -440,7 +446,7 @@ class YamlParser:
                                 result.append(item_dict)
                                 continue
                             # Next line is a list
-                            elif next_stripped.startswith('-'):
+                            elif next_stripped.startswith("-"):
                                 nested_list = self._parse_list(peek[0])
                                 item_dict = {key: nested_list}
 
@@ -473,13 +479,13 @@ class YamlParser:
                 # Next line should be indented and be a key:value
                 if (
                     next_indent > base_indent
-                    and ':' in next_stripped
-                    and not next_stripped.startswith('-')
+                    and ":" in next_stripped
+                    and not next_stripped.startswith("-")
                 ):
                     item_dict = self._parse_dict(next_indent)
                     result.append(item_dict)
                 # Nested list under list item
-                elif next_indent > base_indent and next_stripped.startswith('-'):
+                elif next_indent > base_indent and next_stripped.startswith("-"):
                     result.append(self._parse_list(next_indent))
                 else:
                     result.append(None)
@@ -506,7 +512,7 @@ class YamlParser:
             # Empty line - keep it
             if not raw_line.strip():
                 self.line_num += 1
-                lines.append('')
+                lines.append("")
                 continue
 
             indent = self._get_indent(raw_line)
@@ -532,19 +538,19 @@ class YamlParser:
             for line in lines:
                 if not line:
                     if current:
-                        result.append(' '.join(current))
+                        result.append(" ".join(current))
                         current = []
-                    result.append('')
+                    result.append("")
                 else:
                     current.append(line)
 
             if current:
-                result.append(' '.join(current))
+                result.append(" ".join(current))
 
-            return '\n'.join(result).strip()
+            return "\n".join(result).strip()
         else:
             # Literal mode (|): preserve newlines
-            return '\n'.join(lines)
+            return "\n".join(lines)
 
 
 def parse_yaml(text: str) -> Dict[str, Any]:
@@ -554,7 +560,8 @@ def parse_yaml(text: str) -> Dict[str, Any]:
     Args:
         text: YAML content as string
 
-    Returns:
+    Returns
+    -------
         Parsed data as Python dict
 
     Example:
@@ -566,7 +573,7 @@ def parse_yaml(text: str) -> Dict[str, Any]:
         ...       type: string
         ... '''
         >>> data = parse_yaml(yaml_text)
-        >>> print(data['MPC_Definition']['Pattern'])
+        >>> print(data["MPC_Definition"]["Pattern"])
         *MPC
     """
     parser = YamlParser()
@@ -580,7 +587,8 @@ def parse_yaml_file(filepath: str) -> Dict[str, Any]:
     Args:
         filepath: Path to YAML file
 
-    Returns:
+    Returns
+    -------
         Parsed data as Python dict
 
     Example:
@@ -599,7 +607,8 @@ def validate_prime_keyword_schema(data: Dict[str, Any]) -> List[str]:
     """
     Validate parsed YAML against PRIME keyword schema rules.
 
-    Returns:
+    Returns
+    -------
         List of validation error messages (empty if valid)
     """
     errors = []
@@ -610,39 +619,39 @@ def validate_prime_keyword_schema(data: Dict[str, Any]) -> List[str]:
             continue
 
         # Rule 1: Must have Pattern
-        if 'Pattern' not in keyword_def:
+        if "Pattern" not in keyword_def:
             errors.append(f"Keyword '{keyword_name}' missing required 'Pattern' field")
 
         # Rule 2: Parameters must be list if present
-        if 'Parameters' in keyword_def:
-            if not isinstance(keyword_def['Parameters'], list):
+        if "Parameters" in keyword_def:
+            if not isinstance(keyword_def["Parameters"], list):
                 errors.append(f"'{keyword_name}' Parameters must be a list (use '-')")
 
         # Rule 2: Data must be list if present
-        if 'Data' in keyword_def:
-            if not isinstance(keyword_def['Data'], list):
+        if "Data" in keyword_def:
+            if not isinstance(keyword_def["Data"], list):
                 errors.append(f"'{keyword_name}' Data must be a list (use '-')")
 
         # Rule 2: Variants must be list if present
-        if 'Variants' in keyword_def:
-            if not isinstance(keyword_def['Variants'], list):
+        if "Variants" in keyword_def:
+            if not isinstance(keyword_def["Variants"], list):
                 errors.append(f"'{keyword_name}' Variants must be a list (use '-')")
 
             # Rule 4: Each variant must have 'when:' condition
-            for i, variant in enumerate(keyword_def['Variants']):
-                if 'when' not in variant:
+            for i, variant in enumerate(keyword_def["Variants"]):
+                if "when" not in variant:
                     errors.append(f"'{keyword_name}' Variant {i} missing 'when:' condition")
 
         # Rule 3: Validate field structure in Data
-        if 'Data' in keyword_def and isinstance(keyword_def['Data'], list):
-            for field in keyword_def['Data']:
+        if "Data" in keyword_def and isinstance(keyword_def["Data"], list):
+            for field in keyword_def["Data"]:
                 if not isinstance(field, dict):
                     errors.append(f"'{keyword_name}' Data field must be dictionary")
                     continue
 
-                if 'name' not in field:
+                if "name" not in field:
                     errors.append(f"'{keyword_name}' Data field missing 'name'")
-                if 'type' not in field:
+                if "type" not in field:
                     errors.append(
                         f"'{keyword_name}' Data field '{field.get('name', '?')}' missing 'type'"
                     )
@@ -656,7 +665,8 @@ def convert_to_json_schema(yaml_data: Dict[str, Any]) -> Dict[str, Any]:
     Args:
         yaml_data: Parsed YAML data
 
-    Returns:
+    Returns
+    -------
         JSON schema dictionary compatible with ReadPropertySectionWithSchema
     """
     json_schema = {}
@@ -668,68 +678,68 @@ def convert_to_json_schema(yaml_data: Dict[str, Any]) -> Dict[str, Any]:
         keyword_schema = {}
 
         # Add Data_Block for common data fields
-        if 'Data' in keyword_def and isinstance(keyword_def['Data'], list):
-            data_field_names = [field['name'] for field in keyword_def['Data'] if 'name' in field]
-            keyword_schema['Data_Block'] = {
-                'Data_Fields': [data_field_names],
-                'Object': None,
-                'Repeat': None,
+        if "Data" in keyword_def and isinstance(keyword_def["Data"], list):
+            data_field_names = [field["name"] for field in keyword_def["Data"] if "name" in field]
+            keyword_schema["Data_Block"] = {
+                "Data_Fields": [data_field_names],
+                "Object": None,
+                "Repeat": None,
             }
 
         # Add Default_Parameters
-        if 'Parameters' in keyword_def and isinstance(keyword_def['Parameters'], list):
+        if "Parameters" in keyword_def and isinstance(keyword_def["Parameters"], list):
             default_params = {}
-            for param in keyword_def['Parameters']:
-                if 'default' in param and param['default'] is not None:
-                    default_params[param['name']] = str(param['default'])
+            for param in keyword_def["Parameters"]:
+                if "default" in param and param["default"] is not None:
+                    default_params[param["name"]] = str(param["default"])
 
             if default_params:
-                keyword_schema['Default_Parameters'] = default_params
+                keyword_schema["Default_Parameters"] = default_params
 
         # Handle Variants -> Output_Parameter structure
-        if 'Variants' in keyword_def and isinstance(keyword_def['Variants'], list):
-            variants = keyword_def['Variants']
+        if "Variants" in keyword_def and isinstance(keyword_def["Variants"], list):
+            variants = keyword_def["Variants"]
 
             if variants:
                 # Get variant parameter name (assume all use same parameter)
                 first_variant = variants[0]
-                if 'when' in first_variant:
-                    variant_param_name = list(first_variant['when'].keys())[0]
+                if "when" in first_variant:
+                    variant_param_name = list(first_variant["when"].keys())[0]
 
                     output_param = {variant_param_name: {}}
 
                     for variant in variants:
-                        if 'when' not in variant:
+                        if "when" not in variant:
                             continue
 
-                        variant_value = variant['when'].get(variant_param_name)
+                        variant_value = variant["when"].get(variant_param_name)
                         if not variant_value:
                             continue
 
                         output_template = {}
-                        if 'Output_Expression' in variant:
-                            output_template['Expression'] = variant['Output_Expression']
-                        elif 'Output_Function' in variant:
-                            output_template['Function'] = variant['Output_Function']
+                        if "Output_Expression" in variant:
+                            output_template["Expression"] = variant["Output_Expression"]
+                        elif "Output_Function" in variant:
+                            output_template["Function"] = variant["Output_Function"]
 
                         if output_template:
                             output_param[variant_param_name][variant_value] = {
-                                'Output_Template': output_template
+                                "Output_Template": output_template
                             }
 
                     if output_param[variant_param_name]:
-                        keyword_schema['Output_Parameter'] = output_param
+                        keyword_schema["Output_Parameter"] = output_param
 
         # Handle simple Output_Expression (no variants)
-        elif 'Output_Expression' in keyword_def or 'Output_Function' in keyword_def:
+        elif "Output_Expression" in keyword_def or "Output_Function" in keyword_def:
             output_template = {}
-            if 'Output_Expression' in keyword_def:
-                output_template['Expression'] = keyword_def['Output_Expression']
-            elif 'Output_Function' in keyword_def:
-                output_template['Function'] = keyword_def['Output_Function']
+            if "Output_Expression" in keyword_def:
+                output_template["Expression"] = keyword_def["Output_Expression"]
+            elif "Output_Function" in keyword_def:
+                output_template["Function"] = keyword_def["Output_Function"]
 
             if output_template:
-                keyword_schema['Output_Template'] = output_template
+                keyword_schema["Output_Template"] = output_template
 
         json_schema[keyword_name] = keyword_schema
 
@@ -749,10 +759,12 @@ def convert_yaml_to_json_schema(
         yaml_file: Path to YAML keyword definition file
         output_file: Optional path to save JSON schema (if None, only returns dict)
 
-    Returns:
+    Returns
+    -------
         JSON schema dictionary
 
-    Raises:
+    Raises
+    ------
         YamlParseError: If YAML syntax is invalid
         ValueError: If schema validation fails
 
@@ -776,7 +788,7 @@ def convert_yaml_to_json_schema(
     if output_file:
         import json
 
-        with open(output_file, 'w', encoding='utf-8') as f:
+        with open(output_file, "w", encoding="utf-8") as f:
             json.dump(json_schema, f, indent=2)
 
     return json_schema

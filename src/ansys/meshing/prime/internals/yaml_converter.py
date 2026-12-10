@@ -1,5 +1,6 @@
-# Copyright © 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
+# Copyright (C) 2024 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
+#
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -76,10 +77,12 @@ class YamlToPrimeJsonConverter:
         Args:
             yaml_file_path: Path to the YAML file to convert
 
-        Returns:
+        Returns
+        -------
             Dictionary containing the converted schemas
 
-        Raises:
+        Raises
+        ------
             ValueError: If the YAML file is empty or invalid
             FileNotFoundError: If the YAML file doesn't exist
         """
@@ -138,11 +141,11 @@ class YamlToPrimeJsonConverter:
 
     def _extract_pattern(self, keyword_def: Dict) -> str:
         """Extract and validate the pattern from a keyword definition."""
-        pattern = keyword_def.get('Pattern', '')
+        pattern = keyword_def.get("Pattern", "")
         if not pattern:
             raise ValueError("Missing 'Pattern' in keyword definition")
 
-        pattern = pattern.lstrip('*').upper()
+        pattern = pattern.lstrip("*").upper()
         return pattern
 
     def _extract_default_parameters(self, parameters: List[Dict]) -> Dict:
@@ -156,9 +159,9 @@ class YamlToPrimeJsonConverter:
     def _expand_array_fields(self, field_name, field_type) -> list:
         """Expand array field definitions into individual field names."""
         field_names = []
-        field_type = field_type.replace('list', '')
-        field_type = field_type.replace('[', '')
-        field_type = field_type.replace(']', '')
+        field_type = field_type.replace("list", "")
+        field_type = field_type.replace("[", "")
+        field_type = field_type.replace("]", "")
         total_data_points = 0
         for part in map(str.strip, field_type.split(",")):
             if "*" in part:
@@ -167,7 +170,7 @@ class YamlToPrimeJsonConverter:
             else:
                 total_data_points += 1
         for i in range(total_data_points):
-            array_field_name = f"{field_name}_{i+1}"
+            array_field_name = f"{field_name}_{i + 1}"
             field_names.append(array_field_name)
         return field_names
 
@@ -192,7 +195,8 @@ class YamlToPrimeJsonConverter:
         Args:
             indent: Indentation level for JSON formatting
 
-        Returns:
+        Returns
+        -------
             JSON string representation of the schemas
         """
         return json.dumps(self.schemas, indent=indent)
@@ -205,10 +209,12 @@ def convert_yaml_to_json_string(yaml_file_path: str) -> str:
     Args:
         yaml_file_path: Path to the YAML file to convert
 
-    Returns:
+    Returns
+    -------
         JSON string representation of the converted schemas
 
-    Raises:
+    Raises
+    ------
         ValueError: If the YAML file is empty or invalid
         FileNotFoundError: If the YAML file doesn't exist
 
