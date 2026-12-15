@@ -40,7 +40,7 @@ urls.Source = "https://github.com/ansys/pyprimemesh"
 all = [ "ansys-geometry-core>=0.7.6,<1", "ansys-tools-visualization-interface>=0.14.0,<1" ]
 doc = [
   "ansys-sphinx-theme[autoapi]==1.12.1",
-  "ansys-tools-visualization-interface[usd]==0.14.1",
+  "ansys-tools-visualization-interface[usd]==0.14.2",
   "joblib==1.6.0",
   "jupyter-sphinx==0.5.3",
   "nest-asyncio2==1.7.4",
@@ -57,7 +57,7 @@ graphics = [ "ansys-tools-visualization-interface[usd]>=0.14.0,<1" ]
 pygeometry = [ "ansys-geometry-core>=0.7.6,<1" ]
 tests = [
   "ansys-geometry-core>=0.7.6,<1",
-  "ansys-tools-visualization-interface[usd]==0.14.1",
+  "ansys-tools-visualization-interface[usd]==0.14.2",
   "pytest==9.2.0",
   "pytest-cov==7.1.0",
   "pytest-pyvista==0.3.3",
