@@ -1,0 +1,42 @@
+.. vale off
+
+ExtractExternalFlowVolumeParams
+===============================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: ExtractExternalFlowVolumeParams
+
+   
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      ExtractExternalFlowVolumeParams.print_default
+      ExtractExternalFlowVolumeParams.set_default
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      ExtractExternalFlowVolumeParams.intersect_tolerance
+      ExtractExternalFlowVolumeParams.remesh
+      ExtractExternalFlowVolumeParams.suggested_zone_name
+      ExtractExternalFlowVolumeParams.use_absolute_tolerance
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using ExtractExternalFlowVolumeParams
+
+    ansys.meshing.prime.ExtractExternalFlowVolumeParams
+
+.. vale on

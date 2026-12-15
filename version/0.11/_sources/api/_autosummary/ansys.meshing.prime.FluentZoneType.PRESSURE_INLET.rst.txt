@@ -1,0 +1,6 @@
+PRESSURE\_INLET
+===============
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: FluentZoneType.PRESSURE_INLET

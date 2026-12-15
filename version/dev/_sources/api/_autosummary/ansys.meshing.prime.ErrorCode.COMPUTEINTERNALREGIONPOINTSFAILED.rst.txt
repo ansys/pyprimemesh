@@ -1,0 +1,6 @@
+COMPUTEINTERNALREGIONPOINTSFAILED
+=================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.COMPUTEINTERNALREGIONPOINTSFAILED

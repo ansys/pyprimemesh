@@ -1,0 +1,6 @@
+CREATE
+======
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ProjectWriteOperation.CREATE

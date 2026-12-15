@@ -1,0 +1,6 @@
+VELOCITY\_INLET
+===============
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: FluentZoneType.VELOCITY_INLET

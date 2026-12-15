@@ -1,0 +1,6 @@
+INVALIDABSOLUTEDISTTOLERANCE
+============================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.INVALIDABSOLUTEDISTTOLERANCE

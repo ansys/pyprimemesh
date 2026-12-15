@@ -1,0 +1,6 @@
+NUMEN\_POSTMESHCLEANUPFAILED
+============================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.NUMEN_POSTMESHCLEANUPFAILED

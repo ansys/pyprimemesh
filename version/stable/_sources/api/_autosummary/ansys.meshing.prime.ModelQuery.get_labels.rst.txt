@@ -1,0 +1,11 @@
+get\_labels
+===========
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.ModelQuery.get_labels
+
+.. minigallery::
+   :add-heading: Examples using ModelQuery.get_labels
+
+   ansys.meshing.prime.ModelQuery.get_labels

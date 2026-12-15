@@ -1,0 +1,11 @@
+print\_default
+==============
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.TriMeshSplineParams.print_default
+
+.. minigallery::
+   :add-heading: Examples using TriMeshSplineParams.print_default
+
+   ansys.meshing.prime.TriMeshSplineParams.print_default

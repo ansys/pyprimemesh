@@ -1,0 +1,6 @@
+NUMEN\_SELFINTERSECTIONSFOUND
+=============================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: WarningCode.NUMEN_SELFINTERSECTIONSFOUND

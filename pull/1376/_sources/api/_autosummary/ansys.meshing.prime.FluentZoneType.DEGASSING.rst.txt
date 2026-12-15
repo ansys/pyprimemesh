@@ -1,0 +1,6 @@
+DEGASSING
+=========
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: FluentZoneType.DEGASSING

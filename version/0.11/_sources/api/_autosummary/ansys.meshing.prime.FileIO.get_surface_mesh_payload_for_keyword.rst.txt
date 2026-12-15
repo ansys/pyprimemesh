@@ -1,0 +1,11 @@
+get\_surface\_mesh\_payload\_for\_keyword
+=========================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.FileIO.get_surface_mesh_payload_for_keyword
+
+.. minigallery::
+   :add-heading: Examples using FileIO.get_surface_mesh_payload_for_keyword
+
+   ansys.meshing.prime.FileIO.get_surface_mesh_payload_for_keyword

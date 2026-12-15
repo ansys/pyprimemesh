@@ -1,0 +1,11 @@
+get\_part\_face\_zonelet\_map
+=============================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.ModelQuery.get_part_face_zonelet_map
+
+.. minigallery::
+   :add-heading: Examples using ModelQuery.get_part_face_zonelet_map
+
+   ansys.meshing.prime.ModelQuery.get_part_face_zonelet_map

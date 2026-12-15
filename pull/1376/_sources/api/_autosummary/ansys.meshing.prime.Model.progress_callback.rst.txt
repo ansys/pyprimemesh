@@ -1,0 +1,6 @@
+progress\_callback
+==================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: Model.progress_callback

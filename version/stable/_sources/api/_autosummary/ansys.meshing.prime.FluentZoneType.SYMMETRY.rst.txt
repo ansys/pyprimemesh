@@ -1,0 +1,6 @@
+SYMMETRY
+========
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: FluentZoneType.SYMMETRY

@@ -1,0 +1,11 @@
+extract\_mrf\_volume
+====================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.Part.extract_mrf_volume
+
+.. minigallery::
+   :add-heading: Examples using Part.extract_mrf_volume
+
+   ansys.meshing.prime.Part.extract_mrf_volume

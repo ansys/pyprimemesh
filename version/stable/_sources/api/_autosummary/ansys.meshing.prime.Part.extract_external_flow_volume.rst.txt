@@ -1,0 +1,11 @@
+extract\_external\_flow\_volume
+===============================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.Part.extract_external_flow_volume
+
+.. minigallery::
+   :add-heading: Examples using Part.extract_external_flow_volume
+
+   ansys.meshing.prime.Part.extract_external_flow_volume

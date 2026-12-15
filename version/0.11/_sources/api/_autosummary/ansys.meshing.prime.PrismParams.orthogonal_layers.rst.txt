@@ -1,0 +1,6 @@
+orthogonal\_layers
+==================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: PrismParams.orthogonal_layers

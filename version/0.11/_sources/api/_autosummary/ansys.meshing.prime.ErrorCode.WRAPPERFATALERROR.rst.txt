@@ -1,0 +1,6 @@
+WRAPPERFATALERROR
+=================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.WRAPPERFATALERROR

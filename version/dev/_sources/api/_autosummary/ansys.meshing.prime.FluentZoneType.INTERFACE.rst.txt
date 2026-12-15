@@ -1,0 +1,6 @@
+INTERFACE
+=========
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: FluentZoneType.INTERFACE

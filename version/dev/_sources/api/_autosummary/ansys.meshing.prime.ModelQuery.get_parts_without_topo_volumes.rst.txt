@@ -1,0 +1,11 @@
+get\_parts\_without\_topo\_volumes
+==================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.ModelQuery.get_parts_without_topo_volumes
+
+.. minigallery::
+   :add-heading: Examples using ModelQuery.get_parts_without_topo_volumes
+
+   ansys.meshing.prime.ModelQuery.get_parts_without_topo_volumes

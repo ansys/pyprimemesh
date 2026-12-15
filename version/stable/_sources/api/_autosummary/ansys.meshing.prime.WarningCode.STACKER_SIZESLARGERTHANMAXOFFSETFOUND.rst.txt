@@ -1,0 +1,6 @@
+STACKER\_SIZESLARGERTHANMAXOFFSETFOUND
+======================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: WarningCode.STACKER_SIZESLARGERTHANMAXOFFSETFOUND

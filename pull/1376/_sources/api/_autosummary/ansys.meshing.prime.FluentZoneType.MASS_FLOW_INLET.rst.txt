@@ -1,0 +1,6 @@
+MASS\_FLOW\_INLET
+=================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: FluentZoneType.MASS_FLOW_INLET

@@ -1,0 +1,55 @@
+.. vale off
+
+FluentZoneType
+==============
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: FluentZoneType
+
+   
+   
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      FluentZoneType.DEAD
+      FluentZoneType.FLUID
+      FluentZoneType.INTERIOR
+      FluentZoneType.WALL
+      FluentZoneType.PRESSURE_INLET
+      FluentZoneType.PRESSURE_OUTLET
+      FluentZoneType.SYMMETRY
+      FluentZoneType.PRESSURE_FAR_FIELD
+      FluentZoneType.VELOCITY_INLET
+      FluentZoneType.PERIODIC
+      FluentZoneType.POROUS_JUMP
+      FluentZoneType.INTERNAL
+      FluentZoneType.SOLID
+      FluentZoneType.MASS_FLOW_INLET
+      FluentZoneType.INTERFACE
+      FluentZoneType.OUTFLOW
+      FluentZoneType.AXIS
+      FluentZoneType.RADIATOR
+      FluentZoneType.FAN
+      FluentZoneType.INLET_VENT
+      FluentZoneType.OUTLET_VENT
+      FluentZoneType.INTAKE_FAN
+      FluentZoneType.EXHAUST_FAN
+      FluentZoneType.DEGASSING
+      FluentZoneType.MASS_FLOW_OUTLET
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using FluentZoneType
+
+    ansys.meshing.prime.FluentZoneType
+
+.. vale on

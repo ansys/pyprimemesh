@@ -1,0 +1,11 @@
+print\_default
+==============
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.CreateFaceZoneletByFacetsResults.print_default
+
+.. minigallery::
+   :add-heading: Examples using CreateFaceZoneletByFacetsResults.print_default
+
+   ansys.meshing.prime.CreateFaceZoneletByFacetsResults.print_default

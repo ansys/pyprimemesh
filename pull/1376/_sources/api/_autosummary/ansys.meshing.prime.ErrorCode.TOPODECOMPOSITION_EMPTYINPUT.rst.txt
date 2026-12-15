@@ -1,0 +1,6 @@
+TOPODECOMPOSITION\_EMPTYINPUT
+=============================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.TOPODECOMPOSITION_EMPTYINPUT

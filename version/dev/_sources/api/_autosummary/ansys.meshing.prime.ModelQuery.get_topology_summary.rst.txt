@@ -1,0 +1,11 @@
+get\_topology\_summary
+======================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.ModelQuery.get_topology_summary
+
+.. minigallery::
+   :add-heading: Examples using ModelQuery.get_topology_summary
+
+   ansys.meshing.prime.ModelQuery.get_topology_summary

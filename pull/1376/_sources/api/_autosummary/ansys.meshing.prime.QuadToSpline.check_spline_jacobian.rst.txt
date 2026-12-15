@@ -1,0 +1,11 @@
+check\_spline\_jacobian
+=======================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.QuadToSpline.check_spline_jacobian
+
+.. minigallery::
+   :add-heading: Examples using QuadToSpline.check_spline_jacobian
+
+   ansys.meshing.prime.QuadToSpline.check_spline_jacobian

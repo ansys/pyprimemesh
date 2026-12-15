@@ -1,0 +1,6 @@
+VOLUMETRICSCAFFOLDER\_INVALIDINPUT
+==================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.VOLUMETRICSCAFFOLDER_INVALIDINPUT

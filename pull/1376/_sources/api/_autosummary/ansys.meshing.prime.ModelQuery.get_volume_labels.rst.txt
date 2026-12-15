@@ -1,0 +1,11 @@
+get\_volume\_labels
+===================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.ModelQuery.get_volume_labels
+
+.. minigallery::
+   :add-heading: Examples using ModelQuery.get_volume_labels
+
+   ansys.meshing.prime.ModelQuery.get_volume_labels

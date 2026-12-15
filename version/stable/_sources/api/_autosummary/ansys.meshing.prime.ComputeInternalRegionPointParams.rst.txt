@@ -1,0 +1,40 @@
+.. vale off
+
+ComputeInternalRegionPointParams
+================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: ComputeInternalRegionPointParams
+
+   
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      ComputeInternalRegionPointParams.print_default
+      ComputeInternalRegionPointParams.set_default
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      ComputeInternalRegionPointParams.offset_distance
+      ComputeInternalRegionPointParams.offset_distance_factor
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using ComputeInternalRegionPointParams
+
+    ansys.meshing.prime.ComputeInternalRegionPointParams
+
+.. vale on

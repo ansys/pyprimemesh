@@ -1,0 +1,6 @@
+CADIMPORTXMLFILEGENERATIONFAILED
+================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.CADIMPORTXMLFILEGENERATIONFAILED

@@ -1,0 +1,6 @@
+NUMEN\_FREEEDGESFOUND
+=====================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: WarningCode.NUMEN_FREEEDGESFOUND

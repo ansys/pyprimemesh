@@ -1,0 +1,6 @@
+element\_ids
+============
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: SplineParametricProjectionResult.element_ids

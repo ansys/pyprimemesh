@@ -1,0 +1,6 @@
+STACKER\_PARTIALEDGEMESHONBASE
+==============================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.STACKER_PARTIALEDGEMESHONBASE

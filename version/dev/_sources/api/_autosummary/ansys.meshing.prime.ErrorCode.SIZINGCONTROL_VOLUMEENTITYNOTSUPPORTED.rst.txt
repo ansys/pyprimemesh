@@ -1,0 +1,6 @@
+SIZINGCONTROL\_VOLUMEENTITYNOTSUPPORTED
+=======================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.SIZINGCONTROL_VOLUMEENTITYNOTSUPPORTED
