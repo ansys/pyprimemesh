@@ -1,0 +1,32 @@
+.. vale off
+
+ConnectCapsParams
+=================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: ConnectCapsParams
+
+   
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      ConnectCapsParams.print_default
+      ConnectCapsParams.set_default
+   
+   
+
+   
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using ConnectCapsParams
+
+    ansys.meshing.prime.ConnectCapsParams
+
+.. vale on

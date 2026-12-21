@@ -1,0 +1,11 @@
+get\_parts\_with\_topology
+==========================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.Model.get_parts_with_topology
+
+.. minigallery::
+   :add-heading: Examples using Model.get_parts_with_topology
+
+   ansys.meshing.prime.Model.get_parts_with_topology

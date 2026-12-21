@@ -1,0 +1,6 @@
+STACKER\_BASEFACEPARTITIONFAILED
+================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.STACKER_BASEFACEPARTITIONFAILED

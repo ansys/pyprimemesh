@@ -1,0 +1,6 @@
+offset\_distance\_factor
+========================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: ComputeInternalRegionPointParams.offset_distance_factor

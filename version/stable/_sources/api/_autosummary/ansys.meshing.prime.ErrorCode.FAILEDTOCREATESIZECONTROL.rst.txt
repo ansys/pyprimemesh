@@ -1,0 +1,6 @@
+FAILEDTOCREATESIZECONTROL
+=========================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.FAILEDTOCREATESIZECONTROL

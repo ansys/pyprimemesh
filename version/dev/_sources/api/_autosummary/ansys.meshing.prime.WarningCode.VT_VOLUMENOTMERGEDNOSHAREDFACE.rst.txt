@@ -1,0 +1,6 @@
+VT\_VOLUMENOTMERGEDNOSHAREDFACE
+===============================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: WarningCode.VT_VOLUMENOTMERGEDNOSHAREDFACE

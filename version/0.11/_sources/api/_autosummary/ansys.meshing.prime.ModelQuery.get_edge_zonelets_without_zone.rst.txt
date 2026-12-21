@@ -1,0 +1,11 @@
+get\_edge\_zonelets\_without\_zone
+==================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.ModelQuery.get_edge_zonelets_without_zone
+
+.. minigallery::
+   :add-heading: Examples using ModelQuery.get_edge_zonelets_without_zone
+
+   ansys.meshing.prime.ModelQuery.get_edge_zonelets_without_zone

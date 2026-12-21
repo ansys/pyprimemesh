@@ -1,0 +1,11 @@
+get\_face\_zone\_names
+======================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.ModelQuery.get_face_zone_names
+
+.. minigallery::
+   :add-heading: Examples using ModelQuery.get_face_zone_names
+
+   ansys.meshing.prime.ModelQuery.get_face_zone_names

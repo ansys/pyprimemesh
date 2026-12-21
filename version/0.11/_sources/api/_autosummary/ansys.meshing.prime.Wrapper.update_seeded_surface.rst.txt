@@ -1,0 +1,11 @@
+update\_seeded\_surface
+=======================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.Wrapper.update_seeded_surface
+
+.. minigallery::
+   :add-heading: Examples using Wrapper.update_seeded_surface
+
+   ansys.meshing.prime.Wrapper.update_seeded_surface

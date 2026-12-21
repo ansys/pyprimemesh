@@ -1,0 +1,44 @@
+.. vale off
+
+CreateFaceZoneletByFacetsResults
+================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: CreateFaceZoneletByFacetsResults
+
+   
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      CreateFaceZoneletByFacetsResults.print_default
+      CreateFaceZoneletByFacetsResults.set_default
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      CreateFaceZoneletByFacetsResults.error_code
+      CreateFaceZoneletByFacetsResults.face_ids
+      CreateFaceZoneletByFacetsResults.face_zonelet_id
+      CreateFaceZoneletByFacetsResults.node_ids
+      CreateFaceZoneletByFacetsResults.processing_time
+      CreateFaceZoneletByFacetsResults.success
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using CreateFaceZoneletByFacetsResults
+
+    ansys.meshing.prime.CreateFaceZoneletByFacetsResults
+
+.. vale on

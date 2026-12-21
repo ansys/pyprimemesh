@@ -1,0 +1,32 @@
+.. vale off
+
+SetGapSealsResults
+==================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: SetGapSealsResults
+
+   
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      SetGapSealsResults.print_default
+      SetGapSealsResults.set_default
+   
+   
+
+   
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using SetGapSealsResults
+
+    ansys.meshing.prime.SetGapSealsResults
+
+.. vale on

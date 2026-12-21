@@ -1,0 +1,6 @@
+CONNECT\_NODESINTARGETZONELETSNOTMERGED
+=======================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: WarningCode.CONNECT_NODESINTARGETZONELETSNOTMERGED

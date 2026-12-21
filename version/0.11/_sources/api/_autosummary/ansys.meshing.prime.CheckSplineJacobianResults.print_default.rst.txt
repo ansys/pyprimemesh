@@ -1,0 +1,11 @@
+print\_default
+==============
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.CheckSplineJacobianResults.print_default
+
+.. minigallery::
+   :add-heading: Examples using CheckSplineJacobianResults.print_default
+
+   ansys.meshing.prime.CheckSplineJacobianResults.print_default

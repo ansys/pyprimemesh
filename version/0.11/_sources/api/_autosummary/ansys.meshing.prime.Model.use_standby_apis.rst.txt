@@ -1,0 +1,6 @@
+use\_standby\_apis
+==================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: Model.use_standby_apis

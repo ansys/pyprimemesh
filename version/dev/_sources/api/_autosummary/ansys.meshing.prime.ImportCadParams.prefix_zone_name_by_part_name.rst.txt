@@ -1,0 +1,6 @@
+prefix\_zone\_name\_by\_part\_name
+==================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: ImportCadParams.prefix_zone_name_by_part_name

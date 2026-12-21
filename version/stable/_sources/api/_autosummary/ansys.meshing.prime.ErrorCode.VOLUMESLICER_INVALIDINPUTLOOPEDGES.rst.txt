@@ -1,0 +1,6 @@
+VOLUMESLICER\_INVALIDINPUTLOOPEDGES
+===================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.VOLUMESLICER_INVALIDINPUTLOOPEDGES

@@ -1,0 +1,6 @@
+node\_ids
+=========
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: CreateFaceZoneletByFacetsResults.node_ids

@@ -1,0 +1,6 @@
+EXTERNALFLOWINTERSECTIONFAILED
+==============================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.EXTERNALFLOWINTERSECTIONFAILED

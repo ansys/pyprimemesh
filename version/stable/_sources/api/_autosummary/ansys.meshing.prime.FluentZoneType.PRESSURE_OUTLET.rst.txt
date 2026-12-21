@@ -1,0 +1,6 @@
+PRESSURE\_OUTLET
+================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: FluentZoneType.PRESSURE_OUTLET

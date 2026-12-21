@@ -1,0 +1,6 @@
+use\_legacy\_naming
+===================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: ImportCadParams.use_legacy_naming

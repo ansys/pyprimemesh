@@ -1,0 +1,6 @@
+merge\_into\_neighbors\_outside\_selection
+==========================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: MergeZoneletsParams.merge_into_neighbors_outside_selection

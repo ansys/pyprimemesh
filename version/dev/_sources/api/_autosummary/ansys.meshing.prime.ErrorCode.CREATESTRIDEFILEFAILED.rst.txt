@@ -1,0 +1,6 @@
+CREATESTRIDEFILEFAILED
+======================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.CREATESTRIDEFILEFAILED

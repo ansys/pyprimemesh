@@ -1,0 +1,6 @@
+intersect\_tolerance
+====================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: ExtractMrfVolumeParams.intersect_tolerance

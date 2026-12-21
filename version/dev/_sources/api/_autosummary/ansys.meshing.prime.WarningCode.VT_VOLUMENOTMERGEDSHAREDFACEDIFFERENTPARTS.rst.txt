@@ -1,0 +1,6 @@
+VT\_VOLUMENOTMERGEDSHAREDFACEDIFFERENTPARTS
+===========================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: WarningCode.VT_VOLUMENOTMERGEDSHAREDFACEDIFFERENTPARTS

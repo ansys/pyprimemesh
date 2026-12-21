@@ -1,0 +1,6 @@
+fluent\_zone\_type
+==================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: SetFluentSolverZoneTypeParams.fluent_zone_type

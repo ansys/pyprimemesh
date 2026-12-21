@@ -1,0 +1,6 @@
+NUMEN\_AUTOCOMPUTEDEADMPTS\_NOINTERNALCAPTOPOFACES
+==================================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: WarningCode.NUMEN_AUTOCOMPUTEDEADMPTS_NOINTERNALCAPTOPOFACES

@@ -1,0 +1,39 @@
+.. vale off
+
+CheckSplineJacobianResults
+==========================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: CheckSplineJacobianResults
+
+   
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      CheckSplineJacobianResults.print_default
+      CheckSplineJacobianResults.set_default
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      CheckSplineJacobianResults.negative_jacobian_points
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using CheckSplineJacobianResults
+
+    ansys.meshing.prime.CheckSplineJacobianResults
+
+.. vale on

@@ -1,0 +1,6 @@
+STACKER\_SIZINGSIGNOREDINFAVOROFSEEDFACESCOPE
+=============================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: WarningCode.STACKER_SIZINGSIGNOREDINFAVOROFSEEDFACESCOPE

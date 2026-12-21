@@ -1,0 +1,6 @@
+NUMEN\_EXTERNALFLOWPARTSSAMEASMRFPARTS
+======================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.NUMEN_EXTERNALFLOWPARTSSAMEASMRFPARTS

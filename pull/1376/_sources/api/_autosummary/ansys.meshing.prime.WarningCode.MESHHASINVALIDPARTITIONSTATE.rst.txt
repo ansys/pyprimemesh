@@ -1,0 +1,6 @@
+MESHHASINVALIDPARTITIONSTATE
+============================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: WarningCode.MESHHASINVALIDPARTITIONSTATE

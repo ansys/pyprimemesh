@@ -1,0 +1,11 @@
+get\_face\_zone\_names\_of\_parts
+=================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.Model.get_face_zone_names_of_parts
+
+.. minigallery::
+   :add-heading: Examples using Model.get_face_zone_names_of_parts
+
+   ansys.meshing.prime.Model.get_face_zone_names_of_parts

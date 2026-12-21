@@ -1,0 +1,6 @@
+TOPODECOMPOSITION\_INVALIDINPUTFACEZONELETS
+===========================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.TOPODECOMPOSITION_INVALIDINPUTFACEZONELETS

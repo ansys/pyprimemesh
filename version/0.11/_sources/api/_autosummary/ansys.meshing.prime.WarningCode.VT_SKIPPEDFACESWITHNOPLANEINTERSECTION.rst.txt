@@ -1,0 +1,6 @@
+VT\_SKIPPEDFACESWITHNOPLANEINTERSECTION
+=======================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: WarningCode.VT_SKIPPEDFACESWITHNOPLANEINTERSECTION

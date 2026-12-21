@@ -1,0 +1,11 @@
+print\_default
+==============
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.SetFluentSolverZoneTypeParams.print_default
+
+.. minigallery::
+   :add-heading: Examples using SetFluentSolverZoneTypeParams.print_default
+
+   ansys.meshing.prime.SetFluentSolverZoneTypeParams.print_default

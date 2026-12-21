@@ -1,0 +1,6 @@
+projected\_coordinates
+======================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: SplineParametricProjectionResult.projected_coordinates

@@ -1,0 +1,6 @@
+PERIODIC
+========
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: FluentZoneType.PERIODIC

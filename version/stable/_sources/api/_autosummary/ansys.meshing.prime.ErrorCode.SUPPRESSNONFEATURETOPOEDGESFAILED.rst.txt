@@ -1,0 +1,6 @@
+SUPPRESSNONFEATURETOPOEDGESFAILED
+=================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.SUPPRESSNONFEATURETOPOEDGESFAILED

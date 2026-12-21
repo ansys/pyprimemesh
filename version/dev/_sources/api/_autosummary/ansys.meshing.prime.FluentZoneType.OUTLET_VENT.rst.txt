@@ -1,0 +1,6 @@
+OUTLET\_VENT
+============
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: FluentZoneType.OUTLET_VENT

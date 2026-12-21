@@ -1,0 +1,6 @@
+VOLUMESLICERCONTROL\_LOOPPREVIEWFACEGENERATIONFAILED
+====================================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: WarningCode.VOLUMESLICERCONTROL_LOOPPREVIEWFACEGENERATIONFAILED

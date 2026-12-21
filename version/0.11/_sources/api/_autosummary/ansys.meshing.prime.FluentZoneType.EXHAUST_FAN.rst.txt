@@ -1,0 +1,6 @@
+EXHAUST\_FAN
+============
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: FluentZoneType.EXHAUST_FAN

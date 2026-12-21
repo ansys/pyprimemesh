@@ -1,0 +1,6 @@
+CHECKPOINTALREADYEXISTS
+=======================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.CHECKPOINTALREADYEXISTS

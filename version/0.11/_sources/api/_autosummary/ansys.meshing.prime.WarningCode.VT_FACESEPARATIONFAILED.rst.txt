@@ -1,0 +1,6 @@
+VT\_FACESEPARATIONFAILED
+========================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: WarningCode.VT_FACESEPARATIONFAILED

@@ -1,0 +1,11 @@
+get\_part\_topo\_edge\_map
+==========================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. automethod:: ansys.meshing.prime.ModelQuery.get_part_topo_edge_map
+
+.. minigallery::
+   :add-heading: Examples using ModelQuery.get_part_topo_edge_map
+
+   ansys.meshing.prime.ModelQuery.get_part_topo_edge_map

@@ -1,0 +1,6 @@
+STACKER\_NONIDENTICALEDGEMESHONBASE
+===================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.STACKER_NONIDENTICALEDGEMESHONBASE

@@ -1,0 +1,42 @@
+.. vale off
+
+ExtractMrfVolumeParams
+======================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: ExtractMrfVolumeParams
+
+   
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      ExtractMrfVolumeParams.print_default
+      ExtractMrfVolumeParams.set_default
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      ExtractMrfVolumeParams.intersect_tolerance
+      ExtractMrfVolumeParams.remesh
+      ExtractMrfVolumeParams.suggested_zone_name
+      ExtractMrfVolumeParams.use_absolute_tolerance
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using ExtractMrfVolumeParams
+
+    ansys.meshing.prime.ExtractMrfVolumeParams
+
+.. vale on

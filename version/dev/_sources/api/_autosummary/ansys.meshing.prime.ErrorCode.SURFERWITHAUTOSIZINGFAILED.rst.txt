@@ -1,0 +1,6 @@
+SURFERWITHAUTOSIZINGFAILED
+==========================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.SURFERWITHAUTOSIZINGFAILED

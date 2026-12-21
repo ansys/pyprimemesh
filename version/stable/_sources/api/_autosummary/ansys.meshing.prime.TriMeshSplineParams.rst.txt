@@ -1,0 +1,39 @@
+.. vale off
+
+TriMeshSplineParams
+===================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoclass:: TriMeshSplineParams
+
+   
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      TriMeshSplineParams.print_default
+      TriMeshSplineParams.set_default
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      TriMeshSplineParams.feature_angle
+   
+   
+
+.. minigallery::
+    :add-heading: Examples using TriMeshSplineParams
+
+    ansys.meshing.prime.TriMeshSplineParams
+
+.. vale on

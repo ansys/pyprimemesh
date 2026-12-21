@@ -1,0 +1,6 @@
+face\_list
+==========
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: CreateFaceZoneletByFacetsParams.face_list

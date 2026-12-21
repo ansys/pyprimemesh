@@ -1,0 +1,6 @@
+WALL
+====
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: FluentZoneType.WALL

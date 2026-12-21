@@ -1,0 +1,6 @@
+uvs
+===
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoproperty:: SplineParametricProjectionResult.uvs

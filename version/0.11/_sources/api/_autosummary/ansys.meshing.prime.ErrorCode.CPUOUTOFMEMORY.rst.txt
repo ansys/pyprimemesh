@@ -1,0 +1,6 @@
+CPUOUTOFMEMORY
+==============
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.CPUOUTOFMEMORY

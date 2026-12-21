@@ -1,0 +1,6 @@
+VOLUMESLICER\_INVALIDPLANEDEFINITIONS
+=====================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: ErrorCode.VOLUMESLICER_INVALIDPLANEDEFINITIONS

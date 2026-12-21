@@ -1,0 +1,6 @@
+VOLUMESLICERCONTROL\_BLENDSPLITFACEGENERATIONFAILED
+===================================================
+
+.. currentmodule:: ansys.meshing.prime
+
+.. autoattribute:: WarningCode.VOLUMESLICERCONTROL_BLENDSPLITFACEGENERATIONFAILED
